@@ -41,10 +41,13 @@ for (const entry of BASE_ENTRIES) {
 
 // 2) Overlay — content/ mirrors into the target root; .claude/ merges; manifest + mcp at root.
 const map = [
-  ["content", "."],            // content/* -> target root
-  [".claude", ".claude"],      // merge hooks/scripts/commands/skills
+  ["content", "."],            // content/* -> target root (vault overlay)
+  [".claude", ".claude"],      // merge hooks/scripts/commands/skills/agents
+  [".github", ".github"],      // merge overlay CI workflows
+  ["stacks", "stacks"],        // stack adapter docs (product overlay)
   ["vault-manifest.json", "vault-manifest.json"],
   [".mcp.json", ".mcp.json"],
+  ["mcp.example.json", "mcp.example.json"],
   ["tests", "tests"],          // overlay tests join base tests/
 ];
 for (const [from, to] of map) {
@@ -79,16 +82,19 @@ if (existsSync(fragPath)) {
   }
 }
 
-// 4) Append the overlay's CLAUDE section to the target CLAUDE.md.
-const claudeSection = join(overlayDir, "CLAUDE.vault.md");
+// 4) Append the overlay's CLAUDE section (CLAUDE.<overlay>.md) to the target CLAUDE.md.
+const claudeSection = join(overlayDir, `CLAUDE.${overlay}.md`);
 if (existsSync(claudeSection)) {
-  log(`append CLAUDE.vault.md -> CLAUDE.md`);
+  log(`append CLAUDE.${overlay}.md -> CLAUDE.md`);
   if (write) {
     const section = readFileSync(claudeSection, "utf8");
     appendFileSync(join(target, "CLAUDE.md"), "\n" + section);
   }
 }
 
+const nextSteps = overlay === "vault"
+  ? "set qmd_index in vault-manifest.json, then run tests."
+  : "fill the <placeholders> in CLAUDE.md, optionally rename mcp.example.json to .mcp.json, then run tests.";
 console.log(write
-  ? `\nApplied base + '${overlay}' overlay to ${target}. Next: set qmd_index in vault-manifest.json, then run tests.`
+  ? `\nApplied base + '${overlay}' overlay to ${target}. Next: ${nextSteps}`
   : `\nDry run. Re-run with --write to apply to ${target}.`);

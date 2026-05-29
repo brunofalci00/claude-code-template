@@ -26,3 +26,5 @@ jobs:
         run: node --test overlays/automation/tests/automation.test.mjs
       - name: Library publish-readiness unit tests
         run: node --test overlays/library/tests/library.test.mjs
+      - name: Installer CLI unit tests
+        run: node --test tests/cli.test.mjs

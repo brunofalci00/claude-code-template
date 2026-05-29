@@ -1,7 +1,16 @@
 # claude-code-template
 
 A reusable Claude Code infrastructure template. **Base layer first**, with archetype
-overlays layered on top (product app · knowledge vault · automation/agents).
+overlays layered on top (product app · knowledge vault · automation/agents · library).
+
+## Quick start (npx)
+```bash
+npx create-claude-code-template ./my-project --overlay vault
+# overlays: vault · product · automation · library
+# interactive (prompts for dir/overlay/name): npm create claude-code-template@latest
+```
+Scaffolds the base layer + the chosen overlay, fills `<PROJECT_NAME>`, and prints next steps.
+No clone needed. (From a clone, the equivalent is `node apply-overlay.mjs <dir> <overlay> --write`.)
 
 ## What's in the base layer
 - **`CLAUDE.md`** — a short, evergreen kernel operating manual (pointers, not copies).
@@ -51,6 +60,7 @@ overlays layered on top (product app · knowledge vault · automation/agents).
 - `node --test overlays/product/tests/product.test.mjs` — pre-commit secret scanner.
 - `node --test overlays/automation/tests/automation.test.mjs` — production-danger detector.
 - `node --test overlays/library/tests/library.test.mjs` — publish-readiness analysis.
+- `node --test tests/cli.test.mjs` — installer arg parsing + placeholder filling.
 
 CI (`.github/workflows/test.yml`) runs all of these on every push.
 

@@ -28,15 +28,18 @@ overlays layered on top (product app · knowledge vault · automation/agents).
   (dry-run by default; `--write` applies). See `overlays/vault/README.md`.
 
 ## Overlays
-- **B — knowledge vault** (`overlays/vault/`): PARA scaffold, frontmatter/wikilink validator,
-  `recall`/`vault-audit` commands, and **QMD semantic search** (MCP wrapper + bootstrap +
-  debounced refresh hook + `qmd` skill). Requires `@tobilu/qmd`.
+- **B — knowledge vault** (`overlays/vault/`) — *complete*: PARA scaffold, frontmatter/wikilink
+  validator, **QMD semantic search** (MCP wrapper + bootstrap + debounced refresh + `qmd` skill),
+  a **SessionStart** context hook, subagents (`context-loader`, `vault-librarian`), and commands
+  (`recall`, `vault-audit`, `dump`, `intake`, `weekly`, `reindex`). Requires `@tobilu/qmd`;
+  Obsidian-flavored authoring via kepano/obsidian-skills (installed separately).
 - **A — product app** (planned): spec-kit chain, code-review/security subagents, commit gate.
 - **C — automation/agents** (planned): headless constraints, orchestrator subagent, idempotency.
 
 ## Tests
 - `bash tests/hooks/run.sh` — base hooks.
 - `bash overlays/vault/tests/hooks/run-vault.sh` — vault note validator.
+- `bash overlays/vault/tests/hooks/run-session-start.sh` — SessionStart context hook.
 - `node --test overlays/vault/tests/qmd.test.mjs` — QMD helpers.
 
 CI (`.github/workflows/test.yml`) runs all three on every push.

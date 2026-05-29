@@ -1,6 +1,14 @@
 {
   "_comment": "Merge these PostToolUse entries into your project's .claude/settings.json hooks block (alongside the base format hook). apply-overlay.mjs does this automatically.",
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/vault-session-start.mjs\"", "timeout": 15 }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit",

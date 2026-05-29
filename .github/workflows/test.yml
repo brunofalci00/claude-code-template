@@ -16,5 +16,7 @@ jobs:
         run: bash tests/hooks/run.sh
       - name: Vault note validator tests
         run: bash overlays/vault/tests/hooks/run-vault.sh
+      - name: SessionStart hook test
+        run: bash overlays/vault/tests/hooks/run-session-start.sh
       - name: QMD helper unit tests
         run: node --test overlays/vault/tests/qmd.test.mjs

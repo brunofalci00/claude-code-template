@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Base hook tests
+        run: bash tests/hooks/run.sh
+      - name: Vault note validator tests
+        run: bash overlays/vault/tests/hooks/run-vault.sh
+      - name: QMD helper unit tests
+        run: node --test overlays/vault/tests/qmd.test.mjs

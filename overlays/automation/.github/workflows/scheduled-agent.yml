@@ -1,0 +1,23 @@
+name: Scheduled Agent
+
+# Runs Claude on a cron. SECURITY: least-privilege by default — read-only repo token,
+# low max-turns, no production access. NEVER add bypassPermissions here, and don't grant
+# write/deploy permissions unless you fully trust the prompt and inputs.
+on:
+  schedule:
+    - cron: "0 9 * * *"   # 09:00 UTC daily — adjust as needed
+  workflow_dispatch: {}    # allow manual runs
+
+permissions:
+  contents: read           # read-only; raise deliberately if the task must write
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "Summarize yesterday's commits and open issues. Read-only — do not modify anything."
+          claude_args: "--max-turns 5 --allowedTools Read Grep Bash(git log*) Bash(git diff*)"

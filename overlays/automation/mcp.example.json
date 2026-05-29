@@ -1,0 +1,16 @@
+{
+  "_comment": "Example MCP servers for automation. Copy to .mcp.json and edit. Least-privilege: read-only DB user, scoped n8n API key, secrets in env (not here). Verify server commands against current docs.",
+  "mcpServers": {
+    "n8n": {
+      "_note": "n8n MCP — set N8N_API_URL + N8N_API_KEY (scoped) in env. Tools appear as mcp__n8n-mcp__*.",
+      "command": "npx",
+      "args": ["-y", "n8n-mcp"],
+      "env": { "N8N_API_URL": "${N8N_API_URL}", "N8N_API_KEY": "${N8N_API_KEY}" }
+    },
+    "postgres-readonly": {
+      "_note": "Use a READ-ONLY database role. Never a superuser for an autonomous agent.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL_READONLY}"]
+    }
+  }
+}

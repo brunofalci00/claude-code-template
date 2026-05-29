@@ -1,0 +1,23 @@
+{
+  "_comment": "Merge into your project's .claude/settings.json. apply-overlay.mjs does this automatically. Automation is deny-by-default for prod ops: the block-prod hook runs on Bash alongside base block-dangerous, and these deny rules add a static backstop. In headless runs, prefer an explicit --allowedTools allowlist.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/block-prod.mjs\"", "timeout": 12 }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(terraform apply*)",
+      "Bash(terraform destroy*)",
+      "Bash(*--prod*)",
+      "Bash(*--production*)",
+      "Bash(kubectl * delete*)",
+      "Bash(kubectl * drain*)"
+    ]
+  }
+}

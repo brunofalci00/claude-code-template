@@ -1,0 +1,6 @@
+# Keep executable/portable text files as LF so a clone on Linux/macOS works
+# (shebang scripts and Node hooks must not get CRLF line endings).
+*.sh   text eol=lf
+*.mjs  text eol=lf
+*.cjs  text eol=lf
+*.js   text eol=lf

@@ -57,5 +57,5 @@ if (isEntry) {
       child.unref();
     }
   }
+  process.exit(0);
 }
-process.exit(0);

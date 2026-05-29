@@ -1,0 +1,32 @@
+{
+  "_comment": "Merge into your project's .claude/settings.json. apply-overlay.mjs does this automatically. The pre-publish hook runs on Bash alongside base block-dangerous; allow entries cover common test/build runners — trim to your stack.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/pre-publish-check.mjs\"", "timeout": 12 }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "ask": [
+      "Bash(npm publish*)",
+      "Bash(pnpm publish*)",
+      "Bash(yarn publish*)",
+      "Bash(twine upload*)",
+      "Bash(poetry publish*)"
+    ],
+    "allow": [
+      "Bash(npm test*)",
+      "Bash(npm run build*)",
+      "Bash(npm run lint*)",
+      "Bash(npm version*)",
+      "Bash(pytest*)",
+      "Bash(ruff*)",
+      "Bash(mypy*)",
+      "Bash(python -m build*)"
+    ]
+  }
+}

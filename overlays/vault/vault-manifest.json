@@ -1,0 +1,16 @@
+{
+  "template": "claude-code-template/overlay-b-vault",
+  "version": "0.1.0",
+  "qmd_index": "<vault-name>",
+  "qmd_context": "Replace with one or two sentences describing this vault: its purpose, the kinds of notes it holds (projects, areas, resources, decisions), and what questions it should answer.",
+  "content_roots": [
+    "projects/",
+    "areas/",
+    "resources/",
+    "archive/",
+    "brain/"
+  ],
+  "frontmatter_required": {
+    "global": ["title", "date", "tags"]
+  }
+}

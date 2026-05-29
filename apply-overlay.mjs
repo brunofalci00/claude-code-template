@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+// apply-overlay.mjs — scaffold a project from this template: copy the base layer,
+// layer an overlay on top, merge the overlay's settings fragment into settings.json,
+// and append its CLAUDE section. Dry-run by default; pass --write to apply.
+//
+// Usage:
+//   node apply-overlay.mjs <target-dir> [overlay] [--write]
+//   node apply-overlay.mjs ../my-vault vault --write
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const TEMPLATE = dirname(fileURLToPath(import.meta.url));
+const argv = process.argv.slice(2);
+const write = argv.includes("--write");
+const positional = argv.filter((a) => !a.startsWith("--"));
+const target = positional[0] ? resolve(positional[0]) : null;
+const overlay = positional[1] || "vault";
+
+if (!target) {
+  console.error("Usage: node apply-overlay.mjs <target-dir> [overlay] [--write]");
+  process.exit(1);
+}
+const overlayDir = join(TEMPLATE, "overlays", overlay);
+if (!existsSync(overlayDir)) {
+  console.error(`Overlay not found: overlays/${overlay}`);
+  process.exit(1);
+}
+
+const mode = write ? "WRITE" : "DRY ";
+const log = (msg) => console.log(`[${mode}] ${msg}`);
+
+// 1) Base layer — top-level entries copied verbatim.
+const BASE_ENTRIES = ["CLAUDE.md", ".claude", "docs", "tests", ".gitignore", ".gitattributes"];
+for (const entry of BASE_ENTRIES) {
+  const src = join(TEMPLATE, entry);
+  if (!existsSync(src)) continue;
+  log(`base: ${entry} -> ${join(target, entry)}`);
+  if (write) { mkdirSync(target, { recursive: true }); cpSync(src, join(target, entry), { recursive: true }); }
+}
+
+// 2) Overlay — content/ mirrors into the target root; .claude/ merges; manifest + mcp at root.
+const map = [
+  ["content", "."],            // content/* -> target root
+  [".claude", ".claude"],      // merge hooks/scripts/commands/skills
+  ["vault-manifest.json", "vault-manifest.json"],
+  [".mcp.json", ".mcp.json"],
+  ["tests", "tests"],          // overlay tests join base tests/
+];
+for (const [from, to] of map) {
+  const src = join(overlayDir, from);
+  if (!existsSync(src)) continue;
+  const dest = to === "." ? target : join(target, to);
+  log(`overlay/${overlay}: ${from} -> ${dest}`);
+  if (write) { mkdirSync(target, { recursive: true }); cpSync(src, dest, { recursive: true }); }
+}
+
+// 3) Merge the settings fragment into the target's .claude/settings.json.
+const fragPath = join(overlayDir, "settings.fragment.json");
+const targetSettings = join(target, ".claude", "settings.json");
+if (existsSync(fragPath)) {
+  log(`merge settings.fragment.json -> .claude/settings.json`);
+  if (write) {
+    const frag = JSON.parse(readFileSync(fragPath, "utf8"));
+    const base = existsSync(targetSettings) ? JSON.parse(readFileSync(targetSettings, "utf8")) : {};
+    base.hooks = base.hooks || {};
+    for (const [event, entries] of Object.entries(frag.hooks || {})) {
+      base.hooks[event] = [...(base.hooks[event] || []), ...entries];
+    }
+    if (frag.permissions) {
+      base.permissions = base.permissions || {};
+      for (const k of ["deny", "ask", "allow"]) {
+        if (frag.permissions[k]) {
+          base.permissions[k] = [...new Set([...(base.permissions[k] || []), ...frag.permissions[k]])];
+        }
+      }
+    }
+    writeFileSync(targetSettings, JSON.stringify(base, null, 2) + "\n");
+  }
+}
+
+// 4) Append the overlay's CLAUDE section to the target CLAUDE.md.
+const claudeSection = join(overlayDir, "CLAUDE.vault.md");
+if (existsSync(claudeSection)) {
+  log(`append CLAUDE.vault.md -> CLAUDE.md`);
+  if (write) {
+    const section = readFileSync(claudeSection, "utf8");
+    appendFileSync(join(target, "CLAUDE.md"), "\n" + section);
+  }
+}
+
+console.log(write
+  ? `\nApplied base + '${overlay}' overlay to ${target}. Next: set qmd_index in vault-manifest.json, then run tests.`
+  : `\nDry run. Re-run with --write to apply to ${target}.`);

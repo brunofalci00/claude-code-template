@@ -1,0 +1,14 @@
+# Per-developer Claude config (never commit)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / scratch
+*.log

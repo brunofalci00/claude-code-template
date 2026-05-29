@@ -6,7 +6,7 @@
 // Usage:
 //   node apply-overlay.mjs <target-dir> [overlay] [--write]
 //   node apply-overlay.mjs ../my-vault vault --write
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, appendFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,24 +39,35 @@ for (const entry of BASE_ENTRIES) {
   if (write) { mkdirSync(target, { recursive: true }); cpSync(src, join(target, entry), { recursive: true }); }
 }
 
-// 2) Overlay — content/ mirrors into the target root; .claude/ merges; manifest + mcp at root.
-const map = [
+// 2) Overlay directories — known dirs with bespoke destinations.
+//    content/ mirrors into the target root; the rest merge by name.
+const dirMap = [
   ["content", "."],            // content/* -> target root (vault overlay)
   [".claude", ".claude"],      // merge hooks/scripts/commands/skills/agents
   [".github", ".github"],      // merge overlay CI workflows
-  ["stacks", "stacks"],        // stack adapter docs (product overlay)
-  ["vault-manifest.json", "vault-manifest.json"],
-  ["constitution.md", "constitution.md"],   // automation overlay ships a starter
-  [".mcp.json", ".mcp.json"],
-  ["mcp.example.json", "mcp.example.json"],
+  ["stacks", "stacks"],        // stack adapter docs
   ["tests", "tests"],          // overlay tests join base tests/
 ];
-for (const [from, to] of map) {
+for (const [from, to] of dirMap) {
   const src = join(overlayDir, from);
   if (!existsSync(src)) continue;
   const dest = to === "." ? target : join(target, to);
-  log(`overlay/${overlay}: ${from} -> ${dest}`);
+  log(`overlay/${overlay}: ${from}/ -> ${dest}`);
   if (write) { mkdirSync(target, { recursive: true }); cpSync(src, dest, { recursive: true }); }
+}
+
+// 2b) Overlay root FILES — copy every top-level file into the target root, except the
+//     ones handled specially (settings.fragment.json merged in step 3; CLAUDE.<overlay>.md
+//     appended in step 4; README.md is the overlay's own doc). This avoids whack-a-mole as
+//     overlays add root files (vault-manifest.json, constitution.md, CHANGELOG.md, mcp.example.json, ...).
+const SKIP_ROOT_FILES = new Set(["settings.fragment.json", "README.md"]);
+for (const entry of readdirSync(overlayDir, { withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  const name = entry.name;
+  if (SKIP_ROOT_FILES.has(name)) continue;
+  if (name.startsWith("CLAUDE.") && name.endsWith(".md")) continue; // appended in step 4
+  log(`overlay/${overlay}: ${name} -> ${join(target, name)}`);
+  if (write) { mkdirSync(target, { recursive: true }); cpSync(join(overlayDir, name), join(target, name)); }
 }
 
 // 3) Merge the settings fragment into the target's .claude/settings.json.

@@ -33,6 +33,34 @@ export function parseArgs(argv) {
   return a;
 }
 
+/** Post-scaffold checklist for an overlay. Pure (returns string[]). The full per-overlay
+ *  setup lives in SETUP.md; this is the terminal quick version that points there. */
+export function nextSteps(overlay) {
+  const common = ["Fill the <placeholders> in CLAUDE.md (stack commands — see stacks/ if present)."];
+  const per = {
+    vault: [
+      "Install QMD: npm i -g @tobilu/qmd",
+      "Set a real qmd_index in vault-manifest.json, then build the index: node .claude/scripts/qmd-bootstrap.mjs",
+      "Install kepano obsidian-skills into .claude/skills/ (clone kepano/obsidian-skills, copy skills/*).",
+    ],
+    product: [
+      "Spec-kit: uv tool install specify-cli --from git+https://github.com/github/spec-kit.git ; specify init . --integration claude",
+      "Add an ANTHROPIC_API_KEY repo secret (for the Claude PR-review CI).",
+      "Optional MCP: cp mcp.example.json .mcp.json and set tokens (GitHub/Sentry).",
+    ],
+    automation: [
+      "Add an ANTHROPIC_API_KEY repo secret (for the scheduled-agent CI).",
+      "Optional MCP: cp mcp.example.json .mcp.json and set tokens (n8n / read-only Postgres).",
+      "Tune .claude/block-prod.patterns.json for your prod commands.",
+    ],
+    library: [
+      "Set the initial version (package.json / pyproject.toml) and start a [Unreleased] CHANGELOG entry.",
+      "Set up publish tooling/account (npm, or twine/uv for PyPI) — see stacks/.",
+    ],
+  };
+  return [...common, ...(per[overlay] || []), "Run the test suites under tests/ to confirm hooks work.", "Full prerequisites & order: see SETUP.md."];
+}
+
 /** Fill template placeholders. Pure. `isManifest` swaps the qmd_index value. */
 export function fillPlaceholders(text, { name, qmdIndex, isManifest } = {}) {
   let out = text;
@@ -111,10 +139,7 @@ async function main() {
 
   console.log(`\n✓ Scaffolded base + '${overlay}' into ${target}`);
   console.log("Next steps:");
-  console.log("  - Fill remaining <placeholders> in CLAUDE.md (see stacks/ if present).");
-  if (overlay === "vault") console.log("  - npm i -g @tobilu/qmd && node .claude/scripts/qmd-bootstrap.mjs");
-  if (overlay === "product" || overlay === "automation") console.log("  - Add an ANTHROPIC_API_KEY repo secret for the CI workflow.");
-  console.log("  - Run the test suites under tests/ to confirm hooks work.");
+  for (const step of nextSteps(overlay)) console.log(`  - ${step}`);
 }
 
 const isEntry = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

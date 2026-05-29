@@ -12,6 +12,9 @@ npx create-claude-code-template ./my-project --overlay vault
 Scaffolds the base layer + the chosen overlay, fills `<PROJECT_NAME>`, and prints next steps.
 No clone needed. (From a clone, the equivalent is `node apply-overlay.mjs <dir> <overlay> --write`.)
 
+- **Prerequisites / install per overlay:** see [`SETUP.md`](./SETUP.md).
+- **Applying to an existing repo (merge, don't clobber):** see [`docs/ADOPTING.md`](./docs/ADOPTING.md).
+
 ## What's in the base layer
 - **`CLAUDE.md`** — a short, evergreen kernel operating manual (pointers, not copies).
 - **`.claude/settings.json`** — layered permissions (`deny` → `ask` → `allow`; deny always wins).

@@ -33,5 +33,13 @@ assert_pass block-dangerous.mjs '{"tool_input":{"command":"rm -rf node_modules"}
 assert_pass block-dangerous.mjs '{"tool_input":{"command":"git status"}}'                     "git status ok"
 assert_pass block-dangerous.mjs '{"tool_input":{"command":"git push origin feature/x"}}'      "normal push ok"
 
+echo "## path-allowlist.mjs"
+assert_deny path-allowlist.mjs '{"tool_input":{"file_path":"/proj/.env"}}'              ".env blocked"
+assert_deny path-allowlist.mjs '{"tool_input":{"file_path":"app/.env.local"}}'          ".env.local blocked"
+assert_deny path-allowlist.mjs '{"tool_input":{"file_path":"config/secrets/db.yml"}}'   "secrets/ blocked"
+assert_deny path-allowlist.mjs '{"tool_input":{"file_path":"keys/server.pem"}}'         ".pem blocked"
+assert_pass path-allowlist.mjs '{"tool_input":{"file_path":"src/index.js"}}'            "src file ok"
+assert_pass path-allowlist.mjs '{"tool_input":{"file_path":"docs/notes.md"}}'           "docs file ok"
+
 echo "---"; echo "PASS=$pass FAIL=$fail"
 [ "$fail" -eq 0 ]

@@ -18,6 +18,10 @@ This project is a knowledge vault. Structure (PARA + agent memory):
 - Prefer `[[wikilinks]]` over markdown links.
 - Durable decisions go in `brain/Decisions.md` (or `docs/adr/`).
 
-### Search
-- Use semantic search **proactively before reading files** if available
-  (`mcp__qmd__query` / `qmd query`), falling back to Grep/Glob otherwise.
+### Search (QMD semantic search)
+- Use semantic search **proactively before reading files**: prefer the `mcp__qmd__*` tools,
+  then `qmd --index <name> query`, then Grep/Glob. See the `qmd` skill for details.
+- The vault's index name is `qmd_index` in `vault-manifest.json`.
+- Fresh clone: run `node .claude/scripts/qmd-bootstrap.mjs` once to build the index
+  (requires `@tobilu/qmd`: `npm install -g @tobilu/qmd`). A PostToolUse hook keeps the
+  BM25 index fresh automatically; run `qmd --index <name> embed` after bulk note creation.

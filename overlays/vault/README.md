@@ -12,19 +12,27 @@ configurable frontmatter/wikilink validator, and vault-flavored commands.
   a note misses required frontmatter or has no `[[wikilink]]`.
 - **`.claude/commands/`** — `recall` (context search), `vault-audit` (hygiene sweep).
 - **`CLAUDE.vault.md`** — a vault section to append to the project's `CLAUDE.md`.
+- **QMD semantic search** — `.mcp.json` + `.claude/scripts/qmd-mcp.mjs` (MCP wrapper),
+  `qmd-bootstrap.mjs` (one-time index build), and a debounced PostToolUse `qmd-refresh.mjs`
+  that keeps the BM25 index fresh. Plus the `qmd` skill. Requires `@tobilu/qmd`
+  (`npm install -g @tobilu/qmd`). Tested with qmd 2.5.1.
 
 ## How to apply it to a project
-From a project that already has the base layer:
-1. Copy `overlays/vault/content/*` into the vault root.
-2. Copy `overlays/vault/.claude/hooks/validate-note.mjs` and `.claude/commands/*` into the
-   project's `.claude/`.
-3. Copy `overlays/vault/vault-manifest.json` to the vault root and edit
-   `frontmatter_required.global` to your conventions.
-4. Merge `overlays/vault/settings.fragment.json` into the project's `.claude/settings.json`
-   (add the PostToolUse entry).
-5. Append `CLAUDE.vault.md` to your `CLAUDE.md`.
-6. Run `bash overlays/vault/tests/hooks/run-vault.sh` to confirm the validator works.
 
-## Not included here (separate plans)
-- **QMD semantic search** (`.mcp.json` + QMD MCP wrapper + bootstrap) — Phase 2.
-- **SessionStart context injection**, obsidian-skills install, subagents — Phase 3.
+### Automated (recommended)
+From the template root: `node apply-overlay.mjs <target-dir> vault --write`. This copies the
+base layer + this overlay, merges the settings fragment, and appends the CLAUDE section.
+Then:
+1. Set a real, unique `qmd_index` in the target's `vault-manifest.json`.
+2. `npm install -g @tobilu/qmd` (if not installed) and run
+   `node .claude/scripts/qmd-bootstrap.mjs` in the target to build the index.
+3. Run `bash tests/hooks/run-vault.sh` and `node --test tests/qmd.test.mjs` to confirm.
+
+### Manual
+Copy `content/*` to the vault root; copy `.claude/*` into the project's `.claude/`; copy
+`vault-manifest.json` and `.mcp.json` to the root; merge `settings.fragment.json` into
+`.claude/settings.json`; append `CLAUDE.vault.md` to `CLAUDE.md`. Then do steps 1–3 above.
+
+## Not included here (Phase 3, separate plan)
+- **SessionStart context injection**, obsidian-skills install, subagents
+  (`context-loader`, `vault-librarian`), capture commands (`dump`/`intake`/`weekly`).

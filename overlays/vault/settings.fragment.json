@@ -1,11 +1,12 @@
 {
-  "_comment": "Merge this PostToolUse entry into your project's .claude/settings.json hooks block (alongside the base format hook).",
+  "_comment": "Merge these PostToolUse entries into your project's .claude/settings.json hooks block (alongside the base format hook). apply-overlay.mjs does this automatically.",
   "hooks": {
     "PostToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit",
         "hooks": [
-          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/validate-note.mjs\"", "timeout": 10 }
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/validate-note.mjs\"", "timeout": 10 },
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/qmd-refresh.mjs\"", "timeout": 10 }
         ]
       }
     ]

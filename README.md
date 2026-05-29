@@ -20,15 +20,26 @@ overlays layered on top (product app · knowledge vault · automation/agents).
 - **Git**; optionally **GitHub CLI (`gh`)**.
 
 ## Use it in a new project
-1. Copy this repo's contents into your project (or clone and re-init git).
-2. Fill the `<PLACEHOLDERS>` in `CLAUDE.md` and rewrite `docs/repo-map.md` for your tree.
-3. Run `bash tests/hooks/run.sh` to confirm the hooks work in your environment.
+- **Base only:** copy this repo's contents into your project (or clone and re-init git),
+  fill the `<PLACEHOLDERS>` in `CLAUDE.md`, rewrite `docs/repo-map.md`, and run
+  `bash tests/hooks/run.sh`.
+- **Base + an overlay:** `node apply-overlay.mjs <target-dir> vault --write` copies the base,
+  layers the overlay, merges `settings.json`, and appends the overlay's CLAUDE section
+  (dry-run by default; `--write` applies). See `overlays/vault/README.md`.
 
-## Overlays (coming as separate layers)
-- **A — product app:** spec-kit chain, code-review/security subagents, commit gate, CI.
-- **B — knowledge vault:** `overlays/vault/` — PARA scaffold, frontmatter/wikilink validator,
-  `recall`/`vault-audit` commands. (QMD + session hooks + subagents are Phase 2/3.)
-- **C — automation/agents:** headless constraints, orchestrator subagent, idempotency rules.
+## Overlays
+- **B — knowledge vault** (`overlays/vault/`): PARA scaffold, frontmatter/wikilink validator,
+  `recall`/`vault-audit` commands, and **QMD semantic search** (MCP wrapper + bootstrap +
+  debounced refresh hook + `qmd` skill). Requires `@tobilu/qmd`.
+- **A — product app** (planned): spec-kit chain, code-review/security subagents, commit gate.
+- **C — automation/agents** (planned): headless constraints, orchestrator subagent, idempotency.
+
+## Tests
+- `bash tests/hooks/run.sh` — base hooks.
+- `bash overlays/vault/tests/hooks/run-vault.sh` — vault note validator.
+- `node --test overlays/vault/tests/qmd.test.mjs` — QMD helpers.
+
+CI (`.github/workflows/test.yml`) runs all three on every push.
 
 ## Version note
 Claude Code's harness changes fast. Hook event names, permission syntax, and model names

@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: anthropics/claude-code-action@main
+      - uses: anthropics/claude-code-action@v1
         with:
           prompt: "Review this pull request for bugs, security issues, and adherence to the project's conventions in CLAUDE.md. Report blockers and should-fix items with file:line; skip nits."
           github_token: ${{ secrets.GITHUB_TOKEN }}

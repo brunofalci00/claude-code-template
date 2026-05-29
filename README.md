@@ -36,7 +36,9 @@ overlays layered on top (product app · knowledge vault · automation/agents).
 - **A — product app** (`overlays/product/`): spec-kit (referenced), `code-reviewer`/`security-auditor`
   subagents, a deterministic pre-commit **secret gate**, `commit`/`pr`/`review`/`explain-error`
   commands, a Claude PR-review CI action, and `stacks/` adapters (Android, iOS/Swift).
-- **C — automation/agents** (planned): headless constraints, orchestrator subagent, idempotency.
+- **C — automation/agents** (`overlays/automation/`): headless-safe constraints, a `block-prod`
+  gate (configurable), an `orchestrator` subagent, `dry-run`/`run-pipeline` commands, a
+  `constitution.md`, a least-privilege scheduled-agent CI, and `stacks/` adapters (n8n, cron-headless).
 
 ## Tests
 - `bash tests/hooks/run.sh` — base hooks.
@@ -44,6 +46,7 @@ overlays layered on top (product app · knowledge vault · automation/agents).
 - `bash overlays/vault/tests/hooks/run-session-start.sh` — SessionStart context hook.
 - `node --test overlays/vault/tests/qmd.test.mjs` — QMD helpers.
 - `node --test overlays/product/tests/product.test.mjs` — pre-commit secret scanner.
+- `node --test overlays/automation/tests/automation.test.mjs` — production-danger detector.
 
 CI (`.github/workflows/test.yml`) runs all of these on every push.
 

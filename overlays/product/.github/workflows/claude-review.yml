@@ -1,0 +1,24 @@
+name: Claude Code Review
+
+# Reviews pull requests with Claude. Requires an ANTHROPIC_API_KEY repo secret.
+# Uses the official action: https://github.com/anthropics/claude-code-action
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@main
+        with:
+          prompt: "Review this pull request for bugs, security issues, and adherence to the project's conventions in CLAUDE.md. Report blockers and should-fix items with file:line; skip nits."
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -1,0 +1,17 @@
+{
+  "_comment": "Example MCP servers for a product app. Copy to .mcp.json and edit. Keep 3-6 servers max; use least-privilege, read-only tokens; keep secrets in env, not here. The exact server commands change with versions — verify against current docs before relying on them.",
+  "mcpServers": {
+    "github": {
+      "_note": "Official GitHub MCP. Use a fine-grained, read-only PAT in GITHUB_TOKEN.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" }
+    },
+    "sentry": {
+      "_note": "Optional. Read-only Sentry auth token for triaging issues from the agent.",
+      "command": "npx",
+      "args": ["-y", "@sentry/mcp-server"],
+      "env": { "SENTRY_AUTH_TOKEN": "${SENTRY_AUTH_TOKEN}" }
+    }
+  }
+}

@@ -26,7 +26,8 @@ overlays layered on top (product app · knowledge vault · automation/agents).
 
 ## Overlays (coming as separate layers)
 - **A — product app:** spec-kit chain, code-review/security subagents, commit gate, CI.
-- **B — knowledge vault:** QMD semantic search, session hooks, Obsidian skills, brain/ memory.
+- **B — knowledge vault:** `overlays/vault/` — PARA scaffold, frontmatter/wikilink validator,
+  `recall`/`vault-audit` commands. (QMD + session hooks + subagents are Phase 2/3.)
 - **C — automation/agents:** headless constraints, orchestrator subagent, idempotency rules.
 
 ## Version note

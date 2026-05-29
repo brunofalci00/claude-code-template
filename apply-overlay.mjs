@@ -46,6 +46,7 @@ const map = [
   [".github", ".github"],      // merge overlay CI workflows
   ["stacks", "stacks"],        // stack adapter docs (product overlay)
   ["vault-manifest.json", "vault-manifest.json"],
+  ["constitution.md", "constitution.md"],   // automation overlay ships a starter
   [".mcp.json", ".mcp.json"],
   ["mcp.example.json", "mcp.example.json"],
   ["tests", "tests"],          // overlay tests join base tests/

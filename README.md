@@ -33,7 +33,9 @@ overlays layered on top (product app · knowledge vault · automation/agents).
   a **SessionStart** context hook, subagents (`context-loader`, `vault-librarian`), and commands
   (`recall`, `vault-audit`, `dump`, `intake`, `weekly`, `reindex`). Requires `@tobilu/qmd`;
   Obsidian-flavored authoring via kepano/obsidian-skills (installed separately).
-- **A — product app** (planned): spec-kit chain, code-review/security subagents, commit gate.
+- **A — product app** (`overlays/product/`): spec-kit (referenced), `code-reviewer`/`security-auditor`
+  subagents, a deterministic pre-commit **secret gate**, `commit`/`pr`/`review`/`explain-error`
+  commands, a Claude PR-review CI action, and `stacks/` adapters (Android, iOS/Swift).
 - **C — automation/agents** (planned): headless constraints, orchestrator subagent, idempotency.
 
 ## Tests
@@ -41,8 +43,9 @@ overlays layered on top (product app · knowledge vault · automation/agents).
 - `bash overlays/vault/tests/hooks/run-vault.sh` — vault note validator.
 - `bash overlays/vault/tests/hooks/run-session-start.sh` — SessionStart context hook.
 - `node --test overlays/vault/tests/qmd.test.mjs` — QMD helpers.
+- `node --test overlays/product/tests/product.test.mjs` — pre-commit secret scanner.
 
-CI (`.github/workflows/test.yml`) runs all three on every push.
+CI (`.github/workflows/test.yml`) runs all of these on every push.
 
 ## Version note
 Claude Code's harness changes fast. Hook event names, permission syntax, and model names

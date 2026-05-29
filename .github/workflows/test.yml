@@ -20,3 +20,5 @@ jobs:
         run: bash overlays/vault/tests/hooks/run-session-start.sh
       - name: QMD helper unit tests
         run: node --test overlays/vault/tests/qmd.test.mjs
+      - name: Product secret-scanner unit tests
+        run: node --test overlays/product/tests/product.test.mjs

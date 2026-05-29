@@ -24,3 +24,5 @@ jobs:
         run: node --test overlays/product/tests/product.test.mjs
       - name: Automation prod-gate unit tests
         run: node --test overlays/automation/tests/automation.test.mjs
+      - name: Library publish-readiness unit tests
+        run: node --test overlays/library/tests/library.test.mjs

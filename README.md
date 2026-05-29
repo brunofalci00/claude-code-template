@@ -39,6 +39,9 @@ overlays layered on top (product app · knowledge vault · automation/agents).
 - **C — automation/agents** (`overlays/automation/`): headless-safe constraints, a `block-prod`
   gate (configurable), an `orchestrator` subagent, `dry-run`/`run-pipeline` commands, a
   `constitution.md`, a least-privilege scheduled-agent CI, and `stacks/` adapters (n8n, cron-headless).
+- **D — library/package** (`overlays/library/`): semver discipline, a pre-publish gate (version +
+  CHANGELOG), an `api-reviewer` subagent, `release`/`changelog`/`api-check` commands, a Keep a
+  Changelog starter, and `stacks/` adapters (npm, Python).
 
 ## Tests
 - `bash tests/hooks/run.sh` — base hooks.
@@ -47,6 +50,7 @@ overlays layered on top (product app · knowledge vault · automation/agents).
 - `node --test overlays/vault/tests/qmd.test.mjs` — QMD helpers.
 - `node --test overlays/product/tests/product.test.mjs` — pre-commit secret scanner.
 - `node --test overlays/automation/tests/automation.test.mjs` — production-danger detector.
+- `node --test overlays/library/tests/library.test.mjs` — publish-readiness analysis.
 
 CI (`.github/workflows/test.yml`) runs all of these on every push.
 

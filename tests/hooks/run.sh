@@ -41,5 +41,19 @@ assert_deny path-allowlist.mjs '{"tool_input":{"file_path":"keys/server.pem"}}' 
 assert_pass path-allowlist.mjs '{"tool_input":{"file_path":"src/index.js"}}'            "src file ok"
 assert_pass path-allowlist.mjs '{"tool_input":{"file_path":"docs/notes.md"}}'           "docs file ok"
 
+echo "## format.mjs (must never block: empty stdout + exit 0)"
+fmt_out=$(printf '%s' '{"tool_input":{"file_path":"tests/hooks/_sample.md"}}' | node "$HOOKS/format.mjs"); fmt_exit=$?
+if [ -z "$fmt_out" ] && [ "$fmt_exit" -eq 0 ]; then
+  echo "ok  : format.mjs is non-blocking"; pass=$((pass+1))
+else
+  echo "FAIL: format.mjs blocked (out=[$fmt_out] exit=$fmt_exit)"; fail=$((fail+1))
+fi
+fmt_out2=$(printf '%s' '{}' | node "$HOOKS/format.mjs"); fmt_exit2=$?
+if [ -z "$fmt_out2" ] && [ "$fmt_exit2" -eq 0 ]; then
+  echo "ok  : format.mjs handles missing file_path"; pass=$((pass+1))
+else
+  echo "FAIL: format.mjs on empty input (out=[$fmt_out2] exit=$fmt_exit2)"; fail=$((fail+1))
+fi
+
 echo "---"; echo "PASS=$pass FAIL=$fail"
 [ "$fail" -eq 0 ]

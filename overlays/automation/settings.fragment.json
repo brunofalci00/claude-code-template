@@ -1,11 +1,17 @@
 {
-  "_comment": "Merge into your project's .claude/settings.json. apply-overlay.mjs does this automatically. Automation is deny-by-default for prod ops: the block-prod hook runs on Bash alongside base block-dangerous, and these deny rules add a static backstop. In headless runs, prefer an explicit --allowedTools allowlist.",
+  "_comment": "Merge into your project's .claude/settings.json. apply-overlay.mjs does this automatically. Automation is deny-by-default for prod ops: the block-prod hook runs on Bash alongside base block-dangerous, and these deny rules add a static backstop. In headless runs, prefer an explicit --allowedTools allowlist. As regras 'ask' de tools mcp__ são um BACKSTOP DECLARATIVO: o hook block-mcp.mjs já NEGA tools de escrita por nome (deny vence ask), então em headless com o hook ativo elas não chegam a perguntar — o 'ask' só vale se o hook for removido ou em modo interativo com o hook desabilitado.",
   "hooks": {
     "PreToolUse": [
       {
         "matcher": "Bash",
         "hooks": [
           { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/block-prod.mjs\"", "timeout": 12 }
+        ]
+      },
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/block-mcp.mjs\"", "timeout": 10 }
         ]
       }
     ]
@@ -14,10 +20,14 @@
     "deny": [
       "Bash(terraform apply*)",
       "Bash(terraform destroy*)",
-      "Bash(*--prod*)",
-      "Bash(*--production*)",
-      "Bash(kubectl * delete*)",
-      "Bash(kubectl * drain*)"
+      "Bash(kubectl delete*)",
+      "Bash(kubectl drain*)"
+    ],
+    "ask": [
+      "mcp__n8n-mcp__n8n_trigger_webhook_workflow",
+      "mcp__n8n-mcp__n8n_create_workflow",
+      "mcp__n8n-mcp__n8n_update_full_workflow",
+      "mcp__github__*"
     ]
   }
 }

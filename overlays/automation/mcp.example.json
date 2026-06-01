@@ -1,5 +1,5 @@
 {
-  "_comment": "Example MCP servers for automation. Copy to .mcp.json and edit. Least-privilege: read-only DB user, scoped n8n API key, secrets in env (not here). Verify server commands against current docs.",
+  "_comment": "Example MCP servers for automation. Copy to .mcp.json and edit. Least-privilege: read-only DB user, scoped n8n API key, secrets in env (not here). Verify server commands against current docs. IMPORTANTE: block-mcp.mjs só pega tools com verbo de escrita no NOME. Para servers como Postgres (tool genérica 'query'), a única defesa real é um ROLE READ-ONLY no banco — configure-o.",
   "mcpServers": {
     "n8n": {
       "_note": "n8n MCP — set N8N_API_URL + N8N_API_KEY (scoped) in env. Tools appear as mcp__n8n-mcp__*.",

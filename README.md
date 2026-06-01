@@ -14,6 +14,7 @@ No clone needed. (From a clone, the equivalent is `node apply-overlay.mjs <dir> 
 
 - **Prerequisites / install per overlay:** see [`SETUP.md`](./SETUP.md).
 - **Applying to an existing repo (merge, don't clobber):** see [`docs/ADOPTING.md`](./docs/ADOPTING.md).
+- **Dev container:** see [`.devcontainer/`](./.devcontainer/) (optional reproducible env) and [`docs/adr/0002-distribution-strategy.md`](./docs/adr/0002-distribution-strategy.md) for the distribution rationale.
 
 ## What's in the base layer
 - **`CLAUDE.md`** — a short, evergreen kernel operating manual (pointers, not copies).

@@ -9,3 +9,7 @@ Format (per file): **Title**, **Status** (proposed / accepted / superseded by NN
 (what becomes easier/harder).
 
 Start from `0001-record-architecture-decisions.md`.
+
+## Index
+- [0001 — Record architecture decisions](0001-record-architecture-decisions.md)
+- [0002 — Distribution strategy: npx scaffold primary, plugin packaging deferred](0002-distribution-strategy.md)

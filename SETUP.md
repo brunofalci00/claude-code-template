@@ -14,6 +14,17 @@ overlay — this file is the full source of truth.
 
 Verify: `bash tests/hooks/run.sh` → `PASS=… FAIL=0`.
 
+## Dev container (optional)
+
+A reproducible, containerized dev environment ships at the repo root in `.devcontainer/`. It
+installs Claude Code via Anthropic's official [dev container Feature](https://code.claude.com/docs/en/devcontainer)
+and pins Node 22 for the template's own `npm test` (run on container build). It is a reference —
+the scaffolder does **not** auto-include it; adopters copy the repo's `.devcontainer/` into their
+scaffolded project to opt in.
+
+- **VS Code:** open the folder → **Reopen in Container**.
+- **GitHub Codespaces:** create a codespace on the repo.
+
 ---
 
 ## Overlay B — vault

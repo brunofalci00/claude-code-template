@@ -4,7 +4,7 @@
 // and append its CLAUDE section. Dry-run by default; pass --write to apply.
 //
 // Usage (from a clone):
-//   node apply-overlay.mjs <target-dir> [overlay] [--write]
+//   node apply-overlay.mjs <target-dir> [overlay] [--write] [--force]
 // The reusable core is exported as applyOverlay() so bin/cli.mjs (the npx installer)
 // can reuse the exact same logic.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, appendFileSync } from "node:fs";
@@ -130,13 +130,14 @@ if (isEntry) {
   const TEMPLATE = dirname(fileURLToPath(import.meta.url));
   const argv = process.argv.slice(2);
   const write = argv.includes("--write");
+  const force = argv.includes("--force");
   const positional = argv.filter((a) => !a.startsWith("--"));
   const target = positional[0] ? resolve(positional[0]) : null;
   const overlay = positional[1] || "vault";
-  if (!target) { console.error("Usage: node apply-overlay.mjs <target-dir> [overlay] [--write]"); process.exit(1); }
+  if (!target) { console.error("Usage: node apply-overlay.mjs <target-dir> [overlay] [--write] [--force]"); process.exit(1); }
   const mode = write ? "WRITE" : "DRY ";
   try {
-    applyOverlay({ template: TEMPLATE, target, overlay, write, log: (m) => console.log(`[${mode}] ${m}`) });
+    applyOverlay({ template: TEMPLATE, target, overlay, write, force, log: (m) => console.log(`[${mode}] ${m}`) });
   } catch (e) { console.error(e.message); process.exit(1); }
   const nextSteps = overlay === "vault"
     ? "set qmd_index in vault-manifest.json, then run tests."

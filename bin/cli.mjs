@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // create-claude-code-template — scaffold a Claude Code project (base layer + an overlay)
 // without cloning. Wraps applyOverlay() from ../apply-overlay.mjs with prompts, placeholder
-// filling, a non-empty-target guard, and a dotfile fallback. Zero runtime deps.
+// filling, and a dotfile fallback (the non-empty-target / stacking guard is delegated to
+// applyOverlay(); cli.mjs just forwards --force to it). Zero runtime deps.
 //
 // Usage:
 //   npx create-claude-code-template <dir> [overlay] [--name X] [--qmd-index Y] [--yes] [--force]

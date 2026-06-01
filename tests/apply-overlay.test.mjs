@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -78,6 +79,18 @@ test("dry-run writes nothing and does not throw on a non-empty target", () => {
     const r = applyOverlay({ template: TEMPLATE, target: t, overlay: "vault", write: false });
     assert.ok(Array.isArray(r.applied) && r.applied.length > 0, "dry-run should report actions");
     assert.ok(!existsSync(join(t, ".claude")), "dry-run must not write");
+  } finally { rmSync(t, { recursive: true, force: true }); }
+});
+
+test("CLI entry parses --force: node apply-overlay.mjs --write --force scaffolds into a non-empty dir", () => {
+  const t = mkTmp();
+  const script = join(TEMPLATE, "apply-overlay.mjs");
+  try {
+    writeFileSync(join(t, "pre.txt"), "x");
+    assert.throws(() => execFileSync("node", [script, t, "vault", "--write"], { stdio: "pipe" }),
+      undefined, "without --force the direct CLI must refuse a non-empty dir");
+    execFileSync("node", [script, t, "vault", "--write", "--force"], { stdio: "pipe" });
+    assert.ok(existsSync(join(t, ".claude", ".cct-overlay")), "marker should exist after --force");
   } finally { rmSync(t, { recursive: true, force: true }); }
 });
 

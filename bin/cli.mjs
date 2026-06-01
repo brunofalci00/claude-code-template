@@ -5,7 +5,7 @@
 //
 // Usage:
 //   npx create-claude-code-template <dir> [overlay] [--name X] [--qmd-index Y] [--yes] [--force]
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyOverlay, listOverlays } from "../apply-overlay.mjs";
@@ -82,7 +82,7 @@ Options:
   --name <name>        fill <PROJECT_NAME> in CLAUDE.md
   --qmd-index <name>   set qmd_index (vault overlay)
   --yes, -y            non-interactive (no prompts)
-  --force              write into a non-empty directory
+  --force              write into a non-empty directory (does NOT override cross-overlay stacking refusal)
   --help, -h           this help`);
 }
 
@@ -111,11 +111,6 @@ async function main() {
   if (!overlay && interactive) overlay = await prompt(`Overlay [${overlays.join("/")}] (vault): `, "vault");
   overlay = overlay || "vault";
   if (!overlays.includes(overlay)) { console.error(`Error: unknown overlay '${overlay}'. Available: ${overlays.join(", ")}`); process.exit(1); }
-
-  if (existsSync(target) && readdirSync(target).length > 0 && !args.force) {
-    console.error(`Error: ${target} is not empty. Re-run with --force to scaffold into it anyway.`);
-    process.exit(1);
-  }
 
   if (!name && interactive) name = await prompt(`Project name (${basename(target)}): `, basename(target));
   name = name || basename(target);

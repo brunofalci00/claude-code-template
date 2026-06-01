@@ -32,14 +32,14 @@ export function applyOverlay({ template, target, overlay, write = false, force =
   if (write) {
     const markerPath = join(target, ".claude", ".cct-overlay");
     if (existsSync(markerPath)) {
-      const existing = (readFileSync(markerPath, "utf8").trim()) || "unknown";
-      if (existing !== overlay) {
+      const existing = readFileSync(markerPath, "utf8").trim();
+      if (existing && existing !== overlay) {
         throw new Error(
           `Target already has the '${existing}' overlay applied (.claude/.cct-overlay). ` +
           `Stacking a different overlay is not supported — one overlay per project. ` +
           `To combine layers, merge manually (see docs/ADOPTING.md).`);
       }
-      // mesmo overlay → re-scaffold/reset; cai no guard de não-vazio abaixo (exige force).
+      // marker ausente/igual/em branco → cai no guard de não-vazio abaixo (exige force).
     }
     if (existsSync(target) && readdirSync(target).length > 0 && !force) {
       throw new Error(`${target} is not empty. Pass force:true (--force) to scaffold into it anyway.`);

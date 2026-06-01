@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,6 +41,19 @@ test("re-applying the SAME overlay: refused without force, allowed (reset) with 
     assert.throws(
       () => applyOverlay({ template: TEMPLATE, target: t, overlay: "vault", write: true }),
       /is not empty/);
+    applyOverlay({ template: TEMPLATE, target: t, overlay: "vault", write: true, force: true });
+    assert.equal(readFileSync(join(t, ".claude", ".cct-overlay"), "utf8").trim(), "vault");
+  } finally { rmSync(t, { recursive: true, force: true }); }
+});
+
+test("a blank/corrupt marker is treated as absent (recoverable with force)", () => {
+  const t = mkTmp();
+  try {
+    mkdirSync(join(t, ".claude"), { recursive: true });
+    writeFileSync(join(t, ".claude", ".cct-overlay"), "   \n");
+    assert.throws(
+      () => applyOverlay({ template: TEMPLATE, target: t, overlay: "vault", write: true }),
+      /is not empty/);                       // blank marker → NOT a stacking error
     applyOverlay({ template: TEMPLATE, target: t, overlay: "vault", write: true, force: true });
     assert.equal(readFileSync(join(t, ".claude", ".cct-overlay"), "utf8").trim(), "vault");
   } finally { rmSync(t, { recursive: true, force: true }); }

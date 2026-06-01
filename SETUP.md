@@ -4,6 +4,9 @@ Everything you need to install, in order, per overlay. The base layer needs almo
 each overlay adds a few external tools. The `npx` installer prints a short version of this per
 overlay — this file is the full source of truth.
 
+> Before running the installer, see `docs/ADOPTING.md` for scaffolder constraints (one overlay
+> per project, `--force` overwrites same-named files, no in-place update).
+
 ## Base layer (always)
 - **Node ≥ 18** — the hooks are ESM `.mjs` (no `jq` needed).
 - **Git**.

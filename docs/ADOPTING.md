@@ -28,6 +28,21 @@ Do **not** run the installer with `--force` — it would overwrite your setup. M
 or paste the prompt below into a Claude Code session opened **in the target repo** and let it
 do the careful merge.
 
+The scaffolder refuses a non-empty target unless you pass `--force`. With `--force` it
+scaffolds over the directory and **overwrites same-named files** (e.g. `.mcp.json`,
+`CLAUDE.md`, `.claude/settings.json`) — for a repo with its own config, prefer a manual
+merge over `--force`.
+
+## Scaffolder behavior (overlays & re-runs)
+- **One overlay per project.** On a successful apply the scaffolder writes
+  `.claude/.cct-overlay` (the overlay name) and refuses to apply a *different* overlay on
+  top — it would clobber the first. To combine layers (e.g. a vault that is also a product),
+  merge the second overlay's `settings.fragment.json` and its `CLAUDE.<overlay>.md` section
+  manually.
+- **No in-place update.** Re-applying the *same* overlay with `--force` resets the project to
+  the pristine template state and discards your customizations to `CLAUDE.md` /
+  `settings.json`. (A future `--update` with 3-way merge is a known gap.)
+
 ---
 
 ## Generic adoption prompt (paste into a Claude Code session in the target repo)

@@ -29,6 +29,7 @@
   },
   "keywords": ["claude-code", "claude", "scaffold", "template", "agent"],
   "scripts": {
-    "test": "node --test tests/cli.test.mjs"
+    "test": "node --test \"**/*.test.mjs\" && npm run test:hooks",
+    "test:hooks": "bash tests/run-hooks.sh"
   }
 }

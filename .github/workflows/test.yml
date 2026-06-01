@@ -1,30 +1,18 @@
-name: tests
-
-on:
-  push:
-  pull_request:
-
+name: test
+on: [push, pull_request]
 jobs:
-  hooks:
-    runs-on: ubuntu-latest
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-      - name: Base hook tests
-        run: bash tests/hooks/run.sh
-      - name: Vault note validator tests
-        run: bash overlays/vault/tests/hooks/run-vault.sh
-      - name: SessionStart hook test
-        run: bash overlays/vault/tests/hooks/run-session-start.sh
-      - name: QMD helper unit tests
-        run: node --test overlays/vault/tests/qmd.test.mjs
-      - name: Product secret-scanner unit tests
-        run: node --test overlays/product/tests/product.test.mjs
-      - name: Automation prod-gate unit tests
-        run: node --test overlays/automation/tests/automation.test.mjs
-      - name: Library publish-readiness unit tests
-        run: node --test overlays/library/tests/library.test.mjs
-      - name: Installer CLI unit tests
-        run: node --test tests/cli.test.mjs
+          node-version: '22'
+      - run: npm test

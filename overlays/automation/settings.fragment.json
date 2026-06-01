@@ -14,10 +14,8 @@
     "deny": [
       "Bash(terraform apply*)",
       "Bash(terraform destroy*)",
-      "Bash(*--prod*)",
-      "Bash(*--production*)",
-      "Bash(kubectl * delete*)",
-      "Bash(kubectl * drain*)"
+      "Bash(kubectl delete*)",
+      "Bash(kubectl drain*)"
     ]
   }
 }

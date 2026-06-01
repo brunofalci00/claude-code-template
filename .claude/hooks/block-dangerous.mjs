@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// PreToolUse hook (matcher: Bash).
-// Blocks structurally dangerous shell commands the permission deny-list can't reliably express.
+// PreToolUse hook (matcher: Bash). Best-effort "quebra-molas" contra comandos Bash
+// estruturalmente destrutivos — NÃO é uma fronteira de segurança. A fronteira real é o
+// permission-flow do settings.json + revisão humana. Bypass por obfuscação é sempre possível
+// (alias, eval, base64, env var); este hook só eleva o atrito nos casos óbvios.
 // Contract: reads the hook payload as JSON on stdin. To BLOCK, prints a PreToolUse
 // permissionDecision:"deny" object and exits 0. Empty stdout + exit 0 = defer to the
 // normal permission flow (allow/ask per settings.json).
@@ -18,17 +20,22 @@ try {
   process.exit(0); // unparseable -> don't block
 }
 
+// Normalizar p/ derrotar bypass por aspas: rm -rf "/" -> rm -rf /
+const bare = cmd.replace(/['"]/g, "");
+
 const RULES = [
-  { re: /\brm\s+-[a-z]*r[a-z]*f?\b[^|;&]*?\s(\/\*?|~\/?\*?|\$HOME\/?\*?|\*)(\s|;|$)/i,
-    msg: "Recursive force-delete targeting root/home/glob is blocked." },
+  // Recursive delete targeting system roots / home / glob (qualquer ordem de flag, com/sem force)
+  { re: /\brm\b[^|;&]*\s(-[a-z]*r[a-z]*|--recursive)\b[^|;&]*\s(\/(bin|boot|dev|etc|lib|lib64|opt|proc|root|sbin|srv|sys|usr|var|home)(\/\S*)?|\/(\s|;|&|\||$)|\/\*|~(\/\S*)?(\s|;|&|\||$)|~\/\S*$|\$HOME\S*|\*)(\s|;|&|\||$)?/i,
+    msg: "Recursive delete targeting a system path / home / glob is blocked." },
   { re: /:\s*\(\s*\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:/,
     msg: "Fork bomb pattern is blocked." },
-  { re: /git\s+push\b[^|;&]*?\s(--force(?:-with-lease)?|-f)\b[^|;&]*?\b(main|master)\b/i,
+  // Plain --force/-f push (sem lease) em qualquer branch; e force-with-lease em main/master
+  { re: /git\s+push\b[^|;&]*\s(--force(?!-with-lease)|-f)\b/i,
+    msg: "Plain --force push is blocked — use --force-with-lease deliberately." },
+  { re: /git\s+push\b[^|;&]*(\b(main|master)\b[^|;&]*\s(--force(?:-with-lease)?|-f)\b|\s(--force(?:-with-lease)?|-f)\b[^|;&]*\b(main|master)\b)/i,
     msg: "Force-pushing to main/master is blocked." },
-  { re: /git\s+push\b[^|;&]*?\b(main|master)\b[^|;&]*?\s(--force(?:-with-lease)?|-f)\b/i,
-    msg: "Force-pushing to main/master is blocked." },
-  { re: /(curl|wget)\b[^|]*\|\s*(sudo\s+)?(sh|bash|zsh)\b/i,
-    msg: "Piping a downloaded script directly into a shell is blocked." },
+  { re: /\b(curl|wget)\b[\s\S]*?(\|\s*(sudo\s+)?(sh|bash|zsh)\b|(-o|-O|--output)\s+\S+[\s\S]*?(&&|;)\s*(sudo\s+)?(sh|bash|zsh)\b)/i,
+    msg: "Downloading and executing a script is blocked." },
   // --- Secret access via shell (deny-list só cobre Read/Edit, não Bash) ---
   { re: /\b(cat|less|more|head|tail|bat|tac|xxd|od|strings|nl|cp|mv|scp|rsync)\b[^|;&]*[\s'"=\/]\.env(\.[\w-]+)?([\s'";&|]|$)/i,
     msg: "Reading .env via shell is blocked — use env vars / a secrets manager." },
@@ -39,7 +46,7 @@ const RULES = [
 ];
 
 for (const rule of RULES) {
-  if (rule.re.test(cmd)) {
+  if (rule.re.test(bare)) {
     process.stdout.write(JSON.stringify({
       hookSpecificOutput: {
         hookEventName: "PreToolUse",

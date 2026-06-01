@@ -4,7 +4,7 @@
 // and append its CLAUDE section. Dry-run by default; pass --write to apply.
 //
 // Usage (from a clone):
-//   node apply-overlay.mjs <target-dir> [overlay] [--write]
+//   node apply-overlay.mjs <target-dir> [overlay] [--write] [--force]
 // The reusable core is exported as applyOverlay() so bin/cli.mjs (the npx installer)
 // can reuse the exact same logic.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, appendFileSync } from "node:fs";
@@ -21,12 +21,30 @@ import { fileURLToPath } from "node:url";
  * @param {(m:string)=>void} [o.log]
  * @returns {{ applied: string[] }}  list of actions (for logging/tests)
  */
-export function applyOverlay({ template, target, overlay, write = false, log = () => {} }) {
+export function applyOverlay({ template, target, overlay, write = false, force = false, log = () => {} }) {
   const overlayDir = join(template, "overlays", overlay);
   if (!existsSync(overlayDir)) throw new Error(`Overlay not found: overlays/${overlay}`);
   const applied = [];
   const record = (msg) => { applied.push(msg); log(msg); };
   const doCopy = (src, dest) => { if (write) { mkdirSync(target, { recursive: true }); cpSync(src, dest, { recursive: true }); } };
+
+  // Guards (só quando grava; dry-run é informativo e não escreve nada).
+  if (write) {
+    const markerPath = join(target, ".claude", ".cct-overlay");
+    if (existsSync(markerPath)) {
+      const existing = readFileSync(markerPath, "utf8").trim();
+      if (existing && existing !== overlay) {
+        throw new Error(
+          `Target already has the '${existing}' overlay applied (.claude/.cct-overlay). ` +
+          `Stacking a different overlay is not supported — one overlay per project. ` +
+          `To combine layers, merge manually (see docs/ADOPTING.md).`);
+      }
+      // marker ausente/igual/em branco → cai no guard de não-vazio abaixo (exige force).
+    }
+    if (existsSync(target) && readdirSync(target).length > 0 && !force) {
+      throw new Error(`${target} is not empty. Pass force:true (--force) to scaffold into it anyway.`);
+    }
+  }
 
   // 1) Base layer — top-level entries copied verbatim.
   const BASE_ENTRIES = ["CLAUDE.md", ".claude", "docs", "tests", ".gitignore", ".gitattributes"];
@@ -88,6 +106,13 @@ export function applyOverlay({ template, target, overlay, write = false, log = (
     if (write) appendFileSync(join(target, "CLAUDE.md"), "\n" + readFileSync(claudeSection, "utf8"));
   }
 
+  // Provenance: registra qual overlay foi aplicado (recusa stacking de outro no re-apply).
+  if (write) {
+    mkdirSync(join(target, ".claude"), { recursive: true });
+    writeFileSync(join(target, ".claude", ".cct-overlay"), overlay + "\n");
+    record(`marker: .claude/.cct-overlay (${overlay})`);
+  }
+
   return { applied };
 }
 
@@ -105,13 +130,14 @@ if (isEntry) {
   const TEMPLATE = dirname(fileURLToPath(import.meta.url));
   const argv = process.argv.slice(2);
   const write = argv.includes("--write");
+  const force = argv.includes("--force");
   const positional = argv.filter((a) => !a.startsWith("--"));
   const target = positional[0] ? resolve(positional[0]) : null;
   const overlay = positional[1] || "vault";
-  if (!target) { console.error("Usage: node apply-overlay.mjs <target-dir> [overlay] [--write]"); process.exit(1); }
+  if (!target) { console.error("Usage: node apply-overlay.mjs <target-dir> [overlay] [--write] [--force]"); process.exit(1); }
   const mode = write ? "WRITE" : "DRY ";
   try {
-    applyOverlay({ template: TEMPLATE, target, overlay, write, log: (m) => console.log(`[${mode}] ${m}`) });
+    applyOverlay({ template: TEMPLATE, target, overlay, write, force, log: (m) => console.log(`[${mode}] ${m}`) });
   } catch (e) { console.error(e.message); process.exit(1); }
   const nextSteps = overlay === "vault"
     ? "set qmd_index in vault-manifest.json, then run tests."

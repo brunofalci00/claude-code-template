@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // create-claude-code-template — scaffold a Claude Code project (base layer + an overlay)
 // without cloning. Wraps applyOverlay() from ../apply-overlay.mjs with prompts, placeholder
-// filling, a non-empty-target guard, and a dotfile fallback. Zero runtime deps.
+// filling, and a dotfile fallback (the non-empty-target / stacking guard is delegated to
+// applyOverlay(); cli.mjs just forwards --force to it). Zero runtime deps.
 //
 // Usage:
 //   npx create-claude-code-template <dir> [overlay] [--name X] [--qmd-index Y] [--yes] [--force]
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyOverlay, listOverlays } from "../apply-overlay.mjs";
@@ -82,7 +83,7 @@ Options:
   --name <name>        fill <PROJECT_NAME> in CLAUDE.md
   --qmd-index <name>   set qmd_index (vault overlay)
   --yes, -y            non-interactive (no prompts)
-  --force              write into a non-empty directory
+  --force              write into a non-empty directory (does NOT override cross-overlay stacking refusal)
   --help, -h           this help`);
 }
 
@@ -112,17 +113,12 @@ async function main() {
   overlay = overlay || "vault";
   if (!overlays.includes(overlay)) { console.error(`Error: unknown overlay '${overlay}'. Available: ${overlays.join(", ")}`); process.exit(1); }
 
-  if (existsSync(target) && readdirSync(target).length > 0 && !args.force) {
-    console.error(`Error: ${target} is not empty. Re-run with --force to scaffold into it anyway.`);
-    process.exit(1);
-  }
-
   if (!name && interactive) name = await prompt(`Project name (${basename(target)}): `, basename(target));
   name = name || basename(target);
   if (overlay === "vault" && !qmdIndex && interactive) qmdIndex = await prompt("QMD index name (vault search): ", "");
 
   // Scaffold.
-  applyOverlay({ template: TEMPLATE, target, overlay, write: true, log: (m) => console.log(`[scaffold] ${m}`) });
+  applyOverlay({ template: TEMPLATE, target, overlay, write: true, force: args.force, log: (m) => console.log(`[scaffold] ${m}`) });
 
   // Fill placeholders.
   const claudePath = join(target, "CLAUDE.md");

@@ -7,6 +7,12 @@
         "hooks": [
           { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/block-prod.mjs\"", "timeout": 12 }
         ]
+      },
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/block-mcp.mjs\"", "timeout": 10 }
+        ]
       }
     ]
   },
@@ -16,6 +22,12 @@
       "Bash(terraform destroy*)",
       "Bash(kubectl delete*)",
       "Bash(kubectl drain*)"
+    ],
+    "ask": [
+      "mcp__n8n-mcp__n8n_trigger_webhook_workflow",
+      "mcp__n8n-mcp__n8n_create_workflow",
+      "mcp__n8n-mcp__n8n_update_full_workflow",
+      "mcp__github__*"
     ]
   }
 }

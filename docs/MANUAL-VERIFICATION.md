@@ -163,7 +163,9 @@ instead of a clean deny):
    must run without git-bash, you can either —
    - set the shell explicitly per hook in `settings.json`, e.g. add `"shell": "powershell"` to
      the hook entry (the `shell` field accepts `"bash"` (default) or `"powershell"` per the
-     hooks docs) — but then the `command` strings would need PowerShell-compatible syntax; or
+     hooks docs) — but then the `command` strings would need PowerShell-compatible syntax.
+     Note: `"shell"` is **ignored if the hook uses the exec form** (`"args": [...]`); these
+     template hooks all use the shell form, so it applies here; or
    - simplify the expansion `${CLAUDE_PROJECT_DIR:-.}` → `${CLAUDE_PROJECT_DIR}` (Claude Code
      always sets `CLAUDE_PROJECT_DIR` in the hook env, so the `:-.` fallback is rarely needed)
      to remove the POSIX-only default-value syntax.

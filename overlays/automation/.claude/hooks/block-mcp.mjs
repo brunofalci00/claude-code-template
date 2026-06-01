@@ -11,7 +11,7 @@ import { resolve } from "node:path";
 // Verbo de escrita como token no nome da tool: precedido por `_` (separa segmentos como
 // `n8n_create_workflow`) ou por `__` (separa server/tool). `n8n_list_workflows` e `get_issue`
 // não casam — "list"/"get" não estão na lista e nenhum verbo aparece como token.
-const WRITE_RE = /_(write|create|update|delete|drop|truncate|insert|upsert|patch|put|remove|trigger|execute|deploy|publish|send|merge)/i;
+const WRITE_RE = /_(write|create|update|delete|drop|truncate|insert|upsert|patch|put|remove|trigger|execute|deploy|publish|send|merge)(?=_|$)/i;
 
 /** Pure — testável. true se for uma tool MCP com verbo de escrita no nome. */
 export function isMcpWrite(toolName) {

@@ -16,13 +16,13 @@
     "bin",
     ".gitignore",
     ".gitattributes",
-    "README.md",
-    "THIRD_PARTY.md"
+    "README.md"
   ],
   "engines": {
     "node": ">=18"
   },
   "license": "MIT",
+  "author": "brunofalci00",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/brunofalci00/claude-code-template.git"

@@ -11,7 +11,7 @@ import { dirname, join, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyOverlay, listOverlays } from "../apply-overlay.mjs";
 
-const FALLBACK_GITIGNORE = `CLAUDE.local.md\n.claude/settings.local.json\nnode_modules/\n.DS_Store\nThumbs.db\n*.log\n.qmd-refresh.sentinel\n`;
+const FALLBACK_GITIGNORE = `CLAUDE.local.md\n.claude/settings.local.json\nnode_modules/\nnpm-debug.log*\n.DS_Store\nThumbs.db\n*.log\n.qmd-refresh.sentinel\n**/.qmd-refresh.sentinel\n`;
 const FALLBACK_GITATTRIBUTES = `*.sh   text eol=lf\n*.mjs  text eol=lf\n*.cjs  text eol=lf\n*.js   text eol=lf\n`;
 
 /** Parse argv into an options object. Pure. */

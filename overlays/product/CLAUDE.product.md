@@ -7,7 +7,7 @@ Use [spec-kit](https://github.com/github/spec-kit) for non-trivial features. Ins
 init in this repo:
 ```
 uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
-specify init . --integration claude    # scaffolds .specify/ + /speckit.* commands
+specify init . --integration claude    # scaffolds .specify/ + /speckit.* commands (or add --integration-options="--skills" to install spec-kit as agent skills instead of slash commands)
 ```
 Flow: `/speckit.constitution` → `/speckit.specify` → `/speckit.clarify` → `/speckit.plan` →
 `/speckit.tasks` → `/speckit.analyze` → `/speckit.implement`. The `constitution.md` (in

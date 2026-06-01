@@ -69,7 +69,7 @@ test("base hook command strings actually execute under bash (env expansion smoke
 test("known test suites exist on disk (guards against silent under-run by node --test glob)", () => {
   const suites = [
     "tests/cli.test.mjs", "tests/settings-rules.test.mjs", "tests/apply-overlay.test.mjs",
-    "tests/wiring.test.mjs",
+    "tests/wiring.test.mjs", "tests/packaging.test.mjs",
     "overlays/vault/tests/qmd.test.mjs", "overlays/product/tests/product.test.mjs",
     "overlays/automation/tests/automation.test.mjs", "overlays/automation/tests/block-mcp.test.mjs",
     "overlays/library/tests/library.test.mjs",

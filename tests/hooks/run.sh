@@ -40,6 +40,9 @@ assert_deny block-dangerous.mjs '{"tool_input":{"command":"echo SECRET > .env"}}
 assert_deny block-dangerous.mjs '{"tool_input":{"command":"printf x | tee .env.local"}}'        "tee .env blocked"
 assert_pass block-dangerous.mjs '{"tool_input":{"command":"cat environment.md"}}'               "cat environment.md ok (no false positive)"
 assert_pass block-dangerous.mjs '{"tool_input":{"command":"cat src/env.example"}}'              "env.example ok (no false positive)"
+assert_deny block-dangerous.mjs '{"tool_input":{"command":"cat ~/.ssh/id_rsa"}}'         "cat id_rsa blocked"
+assert_deny block-dangerous.mjs '{"tool_input":{"command":"cp id_ed25519 /tmp/k"}}'      "cp id_ed25519 blocked"
+assert_deny block-dangerous.mjs '{"tool_input":{"command":"printf x | tee server.pem"}}' "tee .pem blocked"
 
 echo "## path-allowlist.mjs"
 assert_deny path-allowlist.mjs '{"tool_input":{"file_path":"/proj/.env"}}'              ".env blocked"

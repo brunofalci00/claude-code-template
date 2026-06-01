@@ -30,11 +30,11 @@ const RULES = [
   { re: /(curl|wget)\b[^|]*\|\s*(sudo\s+)?(sh|bash|zsh)\b/i,
     msg: "Piping a downloaded script directly into a shell is blocked." },
   // --- Secret access via shell (deny-list só cobre Read/Edit, não Bash) ---
-  { re: /\b(cat|less|more|head|tail|bat|tac|xxd|od|strings|nl|cp|mv|scp|rsync)\b[^|;&]*(^|[\s'"=\/])\.env(\.[\w-]+)?([\s'";&|]|$)/i,
+  { re: /\b(cat|less|more|head|tail|bat|tac|xxd|od|strings|nl|cp|mv|scp|rsync)\b[^|;&]*[\s'"=\/]\.env(\.[\w-]+)?([\s'";&|]|$)/i,
     msg: "Reading .env via shell is blocked — use env vars / a secrets manager." },
-  { re: /\b(cat|less|more|head|tail|bat|tac|xxd|od|strings|nl|cp|mv|scp|rsync)\b[^|;&]*((^|[\s'"=\/])secrets?\/|\.(pem|key|p12|pfx|keystore|jks)([\s'";&|]|$)|(^|[\s'"=\/])(id_rsa|id_ed25519)([\s'";.&|]|$))/i,
+  { re: /\b(cat|less|more|head|tail|bat|tac|xxd|od|strings|nl|cp|mv|scp|rsync)\b[^|;&]*([\s'"=\/]secrets?\/|\.(pem|key|p12|pfx|keystore|jks)([\s'";&|]|$)|[\s'"=\/](id_rsa|id_ed25519)([\s'";.&|]|$))/i,
     msg: "Reading secret/key files via shell is blocked." },
-  { re: />{1,2}\s*['"]?(\.env(\.[\w-]+)?|[^\s'";|&]*\.(pem|key|p12|pfx|keystore|jks))\b|\btee\b[^|;&]*\.env(\.[\w-]+)?\b/i,
+  { re: />{1,2}\s*['"]?(\.env(\.[\w-]+)?|[^\s'";|&]*\.(pem|key|p12|pfx|keystore|jks))\b|\btee\b[^|;&]*(\.env(\.[\w-]+)?|\.(pem|key|p12|pfx|keystore|jks))\b/i,
     msg: "Writing secret/key files via shell is blocked." },
 ];
 

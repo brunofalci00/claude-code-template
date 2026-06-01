@@ -21,12 +21,30 @@ import { fileURLToPath } from "node:url";
  * @param {(m:string)=>void} [o.log]
  * @returns {{ applied: string[] }}  list of actions (for logging/tests)
  */
-export function applyOverlay({ template, target, overlay, write = false, log = () => {} }) {
+export function applyOverlay({ template, target, overlay, write = false, force = false, log = () => {} }) {
   const overlayDir = join(template, "overlays", overlay);
   if (!existsSync(overlayDir)) throw new Error(`Overlay not found: overlays/${overlay}`);
   const applied = [];
   const record = (msg) => { applied.push(msg); log(msg); };
   const doCopy = (src, dest) => { if (write) { mkdirSync(target, { recursive: true }); cpSync(src, dest, { recursive: true }); } };
+
+  // Guards (só quando grava; dry-run é informativo e não escreve nada).
+  if (write) {
+    const markerPath = join(target, ".claude", ".cct-overlay");
+    if (existsSync(markerPath)) {
+      const existing = (readFileSync(markerPath, "utf8").trim()) || "unknown";
+      if (existing !== overlay) {
+        throw new Error(
+          `Target already has the '${existing}' overlay applied (.claude/.cct-overlay). ` +
+          `Stacking a different overlay is not supported — one overlay per project. ` +
+          `To combine layers, merge manually (see docs/ADOPTING.md).`);
+      }
+      // mesmo overlay → re-scaffold/reset; cai no guard de não-vazio abaixo (exige force).
+    }
+    if (existsSync(target) && readdirSync(target).length > 0 && !force) {
+      throw new Error(`${target} is not empty. Pass force:true (--force) to scaffold into it anyway.`);
+    }
+  }
 
   // 1) Base layer — top-level entries copied verbatim.
   const BASE_ENTRIES = ["CLAUDE.md", ".claude", "docs", "tests", ".gitignore", ".gitattributes"];
@@ -86,6 +104,13 @@ export function applyOverlay({ template, target, overlay, write = false, log = (
   if (existsSync(claudeSection)) {
     record(`append CLAUDE.${overlay}.md -> CLAUDE.md`);
     if (write) appendFileSync(join(target, "CLAUDE.md"), "\n" + readFileSync(claudeSection, "utf8"));
+  }
+
+  // Provenance: registra qual overlay foi aplicado (recusa stacking de outro no re-apply).
+  if (write) {
+    mkdirSync(join(target, ".claude"), { recursive: true });
+    writeFileSync(join(target, ".claude", ".cct-overlay"), overlay + "\n");
+    record(`marker: .claude/.cct-overlay (${overlay})`);
   }
 
   return { applied };

@@ -122,7 +122,7 @@ async function main() {
   if (overlay === "vault" && !qmdIndex && interactive) qmdIndex = await prompt("QMD index name (vault search): ", "");
 
   // Scaffold.
-  applyOverlay({ template: TEMPLATE, target, overlay, write: true, log: (m) => console.log(`[scaffold] ${m}`) });
+  applyOverlay({ template: TEMPLATE, target, overlay, write: true, force: args.force, log: (m) => console.log(`[scaffold] ${m}`) });
 
   // Fill placeholders.
   const claudePath = join(target, "CLAUDE.md");

@@ -24,7 +24,12 @@ try {
 const bare = cmd.replace(/['"]/g, "");
 
 const RULES = [
-  // Recursive delete targeting system roots / home / glob (qualquer ordem de flag, com/sem force)
+  // Recursive delete guard. Fires on: a recursive flag in any letter order
+  // (-rf / -fr / -r / --recursive) PLUS a dangerous target — system roots
+  // (/etc /usr /var ...), bare /, ~ or ~/subtree, $HOME, or a bare *.
+  // Relative paths (./dist, node_modules, /tmp/x) are intentionally NOT blocked.
+  // Known limitation: flags must precede the target; `rm <path> -rf` (path-first)
+  // is a known bypass — acceptable, this hook is a best-effort speed-bump (see header).
   { re: /\brm\b[^|;&]*\s(-[a-z]*r[a-z]*|--recursive)\b[^|;&]*\s(\/(bin|boot|dev|etc|lib|lib64|opt|proc|root|sbin|srv|sys|usr|var|home)(\/\S*)?|\/(\s|;|&|\||$)|\/\*|~(\/\S*)?(\s|;|&|\||$)|~\/\S*$|\$HOME\S*|\*)(\s|;|&|\||$)?/i,
     msg: "Recursive delete targeting a system path / home / glob is blocked." },
   { re: /:\s*\(\s*\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:/,

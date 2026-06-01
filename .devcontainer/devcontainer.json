@@ -1,0 +1,12 @@
+{
+  "name": "claude-code-template",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  "mounts": [
+    "source=claude-code-template-claude,target=/home/vscode/.claude,type=volume"
+  ],
+  "postCreateCommand": "npm test"
+}

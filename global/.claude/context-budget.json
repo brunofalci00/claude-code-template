@@ -1,0 +1,18 @@
+{
+  "_comment": "Advisory context/token budget consumed by the context-router skill (and any budget-check). Not enforced by the harness; it steers behavior toward token-lean paths.",
+  "agents": {
+    "default_max_turns": 20,
+    "reviewer_max_turns": 20,
+    "orchestrator_max_turns": 30
+  },
+  "session": {
+    "soft_warn_tokens": 120000,
+    "hard_warn_tokens": 160000
+  },
+  "principles": [
+    "excerpt-first: search (QMD for docs, Grep for code) before Read; read slices, not whole files",
+    "delegate broad scans to Explore subagents; keep the conclusion, not the transcript",
+    "artifact pattern: workers write to runs/ and return a pointer",
+    "prefer one targeted test over the whole suite"
+  ]
+}

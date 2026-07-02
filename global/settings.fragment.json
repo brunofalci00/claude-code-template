@@ -1,0 +1,6 @@
+{
+  "_comment": "CCT global layer — additive settings merged into ~/.claude/settings.json by install-global.mjs. Deliberately ships NO SessionStart/memory hooks so it never duplicates or fights your existing spine (session-start, dream, qmd-refresh). Only additive `env` (and optional `statusLine`) are handled, non-clobber.",
+  "env": {
+    "CCT_GLOBAL": "1"
+  }
+}

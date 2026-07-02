@@ -12,8 +12,12 @@
     "docs",
     "tests",
     "apply-overlay.mjs",
+    "install-global.mjs",
     "overlays",
+    "global",
+    "config",
     "bin",
+    "THIRD_PARTY.md",
     ".gitignore",
     ".gitattributes",
     "README.md"
@@ -30,6 +34,8 @@
   "keywords": ["claude-code", "claude", "scaffold", "template", "agent"],
   "scripts": {
     "test": "node --test \"**/*.test.mjs\" && npm run test:hooks",
-    "test:hooks": "bash tests/run-hooks.sh"
+    "test:hooks": "bash tests/run-hooks.sh",
+    "install:global": "node install-global.mjs",
+    "sync:ecc": "node bin/sync-ecc.mjs"
   }
 }

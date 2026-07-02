@@ -27,6 +27,7 @@
 - Domain workflows live in skills (`.claude/skills/`), not in this file.
 - Architectural decisions: `docs/adr/`.
 - Plans for multi-step work: `docs/plans/`.
+- Context engineering (token-lean): **search before reading** — QMD for docs, Grep for code; read slices, not whole files. Delegate broad scans to an `Explore` subagent (keep the conclusion, not the dump). See the `context-router` skill.
 
 ## Memory model
 - This file is advisory (~80% adherence). Rules that MUST hold 100% live in

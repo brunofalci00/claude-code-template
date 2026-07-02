@@ -36,6 +36,7 @@
     "test": "node --test \"**/*.test.mjs\" && npm run test:hooks",
     "test:hooks": "bash tests/run-hooks.sh",
     "install:global": "node install-global.mjs",
-    "sync:ecc": "node bin/sync-ecc.mjs"
+    "sync:ecc": "node bin/sync-ecc.mjs",
+    "sync:ponytail": "node bin/sync-ponytail.mjs"
   }
 }

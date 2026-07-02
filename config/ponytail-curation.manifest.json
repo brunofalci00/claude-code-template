@@ -1,0 +1,10 @@
+{
+  "source": "DietrichGebert/ponytail (MIT, © Dietrich Gebert)",
+  "note": "Curado advisory-only: só os SKILL.md (sem hooks/MCP/statusline/plugin-runtime — spine-safe, ADR-0006). Tudo GLOBAL porque minimalismo é universal. Complemento OPERACIONAL (escada + lente de review + ledger de dívida) da regra passiva global/.claude/rules/ecc/common/coding-style.md (KISS/DRY/YAGNI) — não a duplica. Verbatim; proveniência em docs/CURATION.md (região curation-table:ponytail) + THIRD_PARTY.md.",
+  "assets": [
+    { "src": "skills/ponytail", "dest": "global/.claude/skills/ponytail", "kind": "skill", "layer": "global", "why": "disciplina 'escrever menos código' (escada YAGNI→stdlib→nativo→1 linha; lite/full/ultra; guardas de segurança); braço executável do KISS/YAGNI de coding-style.md; casa com a prioridade token/contexto" },
+    { "src": "skills/ponytail-review", "dest": "global/.claude/skills/ponytail-review", "kind": "skill", "layer": "global", "why": "review só de over-engineering (tags delete/stdlib/native/yagni/shrink, net: -N lines); roda ANTES do code-reviewer/security-reviewer — não os substitui" },
+    { "src": "skills/ponytail-audit", "dest": "global/.claude/skills/ponytail-audit", "kind": "skill", "layer": "global", "why": "ponytail-review no repo inteiro (sprints de refactor); one-shot, não aplica fix" },
+    { "src": "skills/ponytail-debt", "dest": "global/.claude/skills/ponytail-debt", "kind": "skill", "layer": "global", "why": "colhe comentários `ponytail:` (atalhos deliberados) num ledger — evita 'depois vira nunca'; inerte até acumularem marcadores no código" }
+  ]
+}

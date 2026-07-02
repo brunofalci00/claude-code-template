@@ -18,6 +18,18 @@
     { "src": "rules/kotlin", "dest": "global/.claude/rules/ecc/kotlin", "kind": "rules", "layer": "global", "why": "referência Kotlin/Android" },
     { "src": "rules/typescript", "dest": "global/.claude/rules/ecc/typescript", "kind": "rules", "layer": "global", "why": "referência TS/JS" },
     { "src": "rules/react", "dest": "global/.claude/rules/ecc/react", "kind": "rules", "layer": "global", "why": "referência React (funis/LP)" },
-    { "src": "rules/web", "dest": "global/.claude/rules/ecc/web", "kind": "rules", "layer": "global", "why": "referência web (design-quality + performance)" }
+    { "src": "rules/web", "dest": "global/.claude/rules/ecc/web", "kind": "rules", "layer": "global", "why": "referência web (design-quality + performance)" },
+
+    { "src": "skills/swiftui-patterns", "dest": "overlays/product/.claude/skills/swiftui-patterns", "kind": "skill", "layer": "product", "why": "F1 iOS: state @Observable, navegação, performance de views" },
+    { "src": "skills/swift-concurrency-6-2", "dest": "overlays/product/.claude/skills/swift-concurrency-6-2", "kind": "skill", "layer": "product", "why": "F1 iOS: Swift 6.2 approachable concurrency / data isolation" },
+    { "src": "skills/swift-actor-persistence", "dest": "overlays/product/.claude/skills/swift-actor-persistence", "kind": "skill", "layer": "product", "why": "F1 iOS: persistência thread-safe via actors" },
+    { "src": "skills/swift-protocol-di-testing", "dest": "overlays/product/.claude/skills/swift-protocol-di-testing", "kind": "skill", "layer": "product", "why": "F1 iOS: DI por protocolo + Swift Testing (testável)" },
+    { "src": "skills/liquid-glass-design", "dest": "overlays/product/.claude/skills/liquid-glass-design", "kind": "skill", "layer": "product", "why": "F1 iOS 26: Liquid Glass (glassEffect) SwiftUI/UIKit/WidgetKit" },
+    { "src": "skills/foundation-models-on-device", "dest": "overlays/product/.claude/skills/foundation-models-on-device", "kind": "skill", "layer": "product", "why": "F1 iOS: LLM on-device (FoundationModels, @Generable)" },
+    { "src": "skills/ios-icon-gen", "dest": "overlays/product/.claude/skills/ios-icon-gen", "kind": "skill", "layer": "product", "why": "F1 iOS: gerar imagesets de ícone (SF Symbols/Iconify)" },
+    { "src": "skills/kotlin-patterns", "dest": "overlays/product/.claude/skills/kotlin-patterns", "kind": "skill", "layer": "product", "why": "F1 Android: Kotlin idiomático (null-safety, DSLs, coroutines)" },
+    { "src": "skills/kotlin-coroutines-flows", "dest": "overlays/product/.claude/skills/kotlin-coroutines-flows", "kind": "skill", "layer": "product", "why": "F1 Android: coroutines/Flow, StateFlow, concorrência estruturada" },
+    { "src": "skills/kotlin-testing", "dest": "overlays/product/.claude/skills/kotlin-testing", "kind": "skill", "layer": "product", "why": "F1 Android: Kotest/MockK, teste de coroutines, TDD" },
+    { "src": "skills/android-clean-architecture", "dest": "overlays/product/.claude/skills/android-clean-architecture", "kind": "skill", "layer": "product", "why": "F1 Android/KMP: módulos, UseCases, camadas, regra de dependência" }
   ]
 }

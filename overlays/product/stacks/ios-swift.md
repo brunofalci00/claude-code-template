@@ -21,6 +21,10 @@ API keys in `Info.plist` / `*.xcconfig`, `GoogleService-Info.plist`, provisionin
 ## Debug leftovers for /review to flag
 `print(`, `debugPrint(`, `dump(`, `// TODO` / `// FIXME`, leftover `#if DEBUG` toggles.
 
+## Patterns & review (skills + agents, load on demand)
+- Deep patterns (vendored skills): `swiftui-patterns`, `swift-concurrency-6-2`, `swift-actor-persistence`, `swift-protocol-di-testing`, `liquid-glass-design` (iOS 26), `foundation-models-on-device`, `ios-icon-gen`.
+- Review a change: `/review-swift` → dispatches the global `swift-reviewer` agent. Rules reference: `~/.claude/rules/ecc/swift/*`.
+
 ## constitution.md ideas (spec-kit)
 - SwiftUI: state via `@State`/`@Observable`; views are declarative, logic in models.
 - Module/target structure; SwiftPM for shared code.

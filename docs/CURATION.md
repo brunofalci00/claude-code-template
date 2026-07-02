@@ -13,7 +13,7 @@
 ## Ledger (gerado por `sync-ecc`)
 <!-- BEGIN:curation-table -->
 
-*Origem: ecc@81af407 · 17 assets vendorizados.*
+*Origem: ecc@81af407 · 28 assets vendorizados.*
 
 | Destino | Origem (ecc) | Camada | Tipo | Porquê |
 |---|---|---|---|---|
@@ -34,6 +34,17 @@
 | `global/.claude/rules/ecc/typescript` | `rules/typescript` | global | rules | referência TS/JS |
 | `global/.claude/rules/ecc/react` | `rules/react` | global | rules | referência React (funis/LP) |
 | `global/.claude/rules/ecc/web` | `rules/web` | global | rules | referência web (design-quality + performance) |
+| `overlays/product/.claude/skills/swiftui-patterns` | `skills/swiftui-patterns` | product | skill | F1 iOS: state @Observable, navegação, performance de views |
+| `overlays/product/.claude/skills/swift-concurrency-6-2` | `skills/swift-concurrency-6-2` | product | skill | F1 iOS: Swift 6.2 approachable concurrency / data isolation |
+| `overlays/product/.claude/skills/swift-actor-persistence` | `skills/swift-actor-persistence` | product | skill | F1 iOS: persistência thread-safe via actors |
+| `overlays/product/.claude/skills/swift-protocol-di-testing` | `skills/swift-protocol-di-testing` | product | skill | F1 iOS: DI por protocolo + Swift Testing (testável) |
+| `overlays/product/.claude/skills/liquid-glass-design` | `skills/liquid-glass-design` | product | skill | F1 iOS 26: Liquid Glass (glassEffect) SwiftUI/UIKit/WidgetKit |
+| `overlays/product/.claude/skills/foundation-models-on-device` | `skills/foundation-models-on-device` | product | skill | F1 iOS: LLM on-device (FoundationModels, @Generable) |
+| `overlays/product/.claude/skills/ios-icon-gen` | `skills/ios-icon-gen` | product | skill | F1 iOS: gerar imagesets de ícone (SF Symbols/Iconify) |
+| `overlays/product/.claude/skills/kotlin-patterns` | `skills/kotlin-patterns` | product | skill | F1 Android: Kotlin idiomático (null-safety, DSLs, coroutines) |
+| `overlays/product/.claude/skills/kotlin-coroutines-flows` | `skills/kotlin-coroutines-flows` | product | skill | F1 Android: coroutines/Flow, StateFlow, concorrência estruturada |
+| `overlays/product/.claude/skills/kotlin-testing` | `skills/kotlin-testing` | product | skill | F1 Android: Kotest/MockK, teste de coroutines, TDD |
+| `overlays/product/.claude/skills/android-clean-architecture` | `skills/android-clean-architecture` | product | skill | F1 Android/KMP: módulos, UseCases, camadas, regra de dependência |
 
 <!-- END:curation-table -->
 

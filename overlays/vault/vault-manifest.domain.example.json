@@ -1,0 +1,18 @@
+{
+  "template": "claude-code-template/overlay-b-vault (domain profile)",
+  "version": "0.1.0",
+  "qmd_index": "<vault-name>",
+  "qmd_context": "Descreva o vault: propósito, tipos de nota e o que ele deve responder.",
+  "_profile": "PERFIL DOMÍNIO/PT-BR — alternativa ao PARA padrão. Para usar: substitua o conteúdo de vault-manifest.json por este. O hook validate-note e o session-start leem content_roots + frontmatter_required daqui, então trocar o profile já muda taxonomia e validação. Espelha um vault organizado por domínio (ex.: Albor: Planejamento/Produtos/Roadmap) com frontmatter tipo/status/atualizado.",
+  "content_roots": [
+    "Planejamento/",
+    "Produtos/",
+    "Roadmap/",
+    "Auditoria/",
+    "decisions/",
+    "reference/"
+  ],
+  "frontmatter_required": {
+    "global": ["tipo", "status", "atualizado"]
+  }
+}

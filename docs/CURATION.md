@@ -13,7 +13,7 @@
 ## Ledger (gerado por `sync-ecc`)
 <!-- BEGIN:curation-table -->
 
-*Origem: ecc@81af407 · 28 assets vendorizados.*
+*Origem: ecc@81af407 · 32 assets vendorizados.*
 
 | Destino | Origem (ecc) | Camada | Tipo | Porquê |
 |---|---|---|---|---|
@@ -45,6 +45,10 @@
 | `overlays/product/.claude/skills/kotlin-coroutines-flows` | `skills/kotlin-coroutines-flows` | product | skill | F1 Android: coroutines/Flow, StateFlow, concorrência estruturada |
 | `overlays/product/.claude/skills/kotlin-testing` | `skills/kotlin-testing` | product | skill | F1 Android: Kotest/MockK, teste de coroutines, TDD |
 | `overlays/product/.claude/skills/android-clean-architecture` | `skills/android-clean-architecture` | product | skill | F1 Android/KMP: módulos, UseCases, camadas, regra de dependência |
+| `overlays/product/.claude/agents/react-reviewer.md` | `agents/react-reviewer.md` | product | agent | F2 web: review React/Next específico (Albor web/Habitz/Lp_bora) |
+| `overlays/product/.claude/agents/database-reviewer.md` | `agents/database-reviewer.md` | product | agent | F2 web: review de schema/RLS/queries Postgres/Supabase |
+| `overlays/product/.claude/skills/react-patterns` | `skills/react-patterns` | product | skill | F2 web: hooks discipline, server/client boundaries, Suspense |
+| `overlays/product/.claude/skills/react-performance` | `skills/react-performance` | product | skill | F2 web: 70+ regras de perf React/Next (funis/LP) — waterfalls, bundle, re-render |
 
 <!-- END:curation-table -->
 

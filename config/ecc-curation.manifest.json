@@ -30,6 +30,11 @@
     { "src": "skills/kotlin-patterns", "dest": "overlays/product/.claude/skills/kotlin-patterns", "kind": "skill", "layer": "product", "why": "F1 Android: Kotlin idiomático (null-safety, DSLs, coroutines)" },
     { "src": "skills/kotlin-coroutines-flows", "dest": "overlays/product/.claude/skills/kotlin-coroutines-flows", "kind": "skill", "layer": "product", "why": "F1 Android: coroutines/Flow, StateFlow, concorrência estruturada" },
     { "src": "skills/kotlin-testing", "dest": "overlays/product/.claude/skills/kotlin-testing", "kind": "skill", "layer": "product", "why": "F1 Android: Kotest/MockK, teste de coroutines, TDD" },
-    { "src": "skills/android-clean-architecture", "dest": "overlays/product/.claude/skills/android-clean-architecture", "kind": "skill", "layer": "product", "why": "F1 Android/KMP: módulos, UseCases, camadas, regra de dependência" }
+    { "src": "skills/android-clean-architecture", "dest": "overlays/product/.claude/skills/android-clean-architecture", "kind": "skill", "layer": "product", "why": "F1 Android/KMP: módulos, UseCases, camadas, regra de dependência" },
+
+    { "src": "agents/react-reviewer.md", "dest": "overlays/product/.claude/agents/react-reviewer.md", "kind": "agent", "layer": "product", "why": "F2 web: review React/Next específico (Albor web/Habitz/Lp_bora)" },
+    { "src": "agents/database-reviewer.md", "dest": "overlays/product/.claude/agents/database-reviewer.md", "kind": "agent", "layer": "product", "why": "F2 web: review de schema/RLS/queries Postgres/Supabase" },
+    { "src": "skills/react-patterns", "dest": "overlays/product/.claude/skills/react-patterns", "kind": "skill", "layer": "product", "why": "F2 web: hooks discipline, server/client boundaries, Suspense" },
+    { "src": "skills/react-performance", "dest": "overlays/product/.claude/skills/react-performance", "kind": "skill", "layer": "product", "why": "F2 web: 70+ regras de perf React/Next (funis/LP) — waterfalls, bundle, re-render" }
   ]
 }

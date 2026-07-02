@@ -11,6 +11,12 @@
       "_note": "Use a READ-ONLY database role. Never a superuser for an autonomous agent.",
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL_READONLY}"]
+    },
+    "posthog": {
+      "_note": "PostHog — analytics de winners/performance de conteúdo e funis. Personal API key com escopo de LEITURA. PLACEHOLDER: confirme o pacote/args do MCP do PostHog nos docs atuais antes de usar.",
+      "command": "npx",
+      "args": ["-y", "@posthog/mcp-server@latest"],
+      "env": { "POSTHOG_API_KEY": "${POSTHOG_API_KEY}", "POSTHOG_HOST": "${POSTHOG_HOST}" }
     }
   }
 }

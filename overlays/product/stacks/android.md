@@ -21,6 +21,10 @@ Add to `.gitignore`: `local.properties`, `*.jks`, `*.keystore`.
 ## Debug leftovers for /review to flag
 `Log.d(` / `Log.v(`, `println(`, `TODO()`, `@Preview` left on production composables, `dbg`.
 
+## Patterns & review (skills + agents, load on demand)
+- Deep patterns (vendored skills): `kotlin-patterns`, `kotlin-coroutines-flows`, `kotlin-testing`, `android-clean-architecture`.
+- Review a change: `/review-kotlin` → dispatches the global `kotlin-reviewer` agent. Rules reference: `~/.claude/rules/ecc/kotlin/*`.
+
 ## constitution.md ideas (spec-kit)
 - Compose: state hoisting; no business logic in composables; preview-safe.
 - Module structure (`app/`, `core/`, `feature/*`); one-way dependency direction.

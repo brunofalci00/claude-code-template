@@ -1,0 +1,40 @@
+{
+  "source": "affaan-m/ecc (MIT, © Affaan Mustafa)",
+  "note": "Curated, lazy-by-layer. GLOBAL = light/universal (loads every session); OVERLAY = heavy/contextual (loads only in that project type). Files are copied VERBATIM so re-syncs diff cleanly; provenance is tracked here + regenerated into docs/CURATION.md. Product/automation (mobile/web/content) entries are appended in later phases.",
+  "assets": [
+    { "src": "agents/swift-reviewer.md", "dest": "global/.claude/agents/swift-reviewer.md", "kind": "agent", "layer": "global", "why": "iOS review (Thor/Aya); read-only, roda em qualquer máquina" },
+    { "src": "agents/swift-build-resolver.md", "dest": "global/.claude/agents/swift-build-resolver.md", "kind": "agent", "layer": "global", "why": "resolver de build Swift (Xcode/mac); útil na sessão do Mac" },
+    { "src": "agents/kotlin-reviewer.md", "dest": "global/.claude/agents/kotlin-reviewer.md", "kind": "agent", "layer": "global", "why": "Android/KMP review (Thor/Aya)" },
+    { "src": "agents/kotlin-build-resolver.md", "dest": "global/.claude/agents/kotlin-build-resolver.md", "kind": "agent", "layer": "global", "why": "resolver de build Gradle (roda no Windows com Android SDK)" },
+    { "src": "agents/typescript-reviewer.md", "dest": "global/.claude/agents/typescript-reviewer.md", "kind": "agent", "layer": "global", "why": "review TS/JS (Albor OS/Habitz/Lp_bora)" },
+    { "src": "skills/cost-aware-llm-pipeline", "dest": "global/.claude/skills/cost-aware-llm-pipeline", "kind": "skill", "layer": "global", "why": "roteamento/orçamento de LLM — casa com Content Engine" },
+    { "src": "skills/parallel-execution-optimizer", "dest": "global/.claude/skills/parallel-execution-optimizer", "kind": "skill", "layer": "global", "why": "padrão de paralelismo por subagente (token-lean)" },
+    { "src": "skills/agentic-engineering", "dest": "global/.claude/skills/agentic-engineering", "kind": "skill", "layer": "global", "why": "eval-first + decomposição + roteamento cost-aware" },
+    { "src": "skills/mcp-server-patterns", "dest": "global/.claude/skills/mcp-server-patterns", "kind": "skill", "layer": "global", "why": "você já opera MCP (qmd); base pra construir mais" },
+    { "src": "skills/skill-stocktake", "dest": "global/.claude/skills/skill-stocktake", "kind": "skill", "layer": "global", "why": "auditar a qualidade das próprias skills/commands" },
+    { "src": "skills/strategic-compact", "dest": "global/.claude/skills/strategic-compact", "kind": "skill", "layer": "global", "why": "compactação estratégica (opt-in, não hook)" },
+    { "src": "rules/common", "dest": "global/.claude/rules/ecc/common", "kind": "rules", "layer": "global", "why": "base agnóstica citada pelos reviewers" },
+    { "src": "rules/swift", "dest": "global/.claude/rules/ecc/swift", "kind": "rules", "layer": "global", "why": "referência Swift (citada por swift-reviewer)" },
+    { "src": "rules/kotlin", "dest": "global/.claude/rules/ecc/kotlin", "kind": "rules", "layer": "global", "why": "referência Kotlin/Android" },
+    { "src": "rules/typescript", "dest": "global/.claude/rules/ecc/typescript", "kind": "rules", "layer": "global", "why": "referência TS/JS" },
+    { "src": "rules/react", "dest": "global/.claude/rules/ecc/react", "kind": "rules", "layer": "global", "why": "referência React (funis/LP)" },
+    { "src": "rules/web", "dest": "global/.claude/rules/ecc/web", "kind": "rules", "layer": "global", "why": "referência web (design-quality + performance)" },
+
+    { "src": "skills/swiftui-patterns", "dest": "overlays/product/.claude/skills/swiftui-patterns", "kind": "skill", "layer": "product", "why": "F1 iOS: state @Observable, navegação, performance de views" },
+    { "src": "skills/swift-concurrency-6-2", "dest": "overlays/product/.claude/skills/swift-concurrency-6-2", "kind": "skill", "layer": "product", "why": "F1 iOS: Swift 6.2 approachable concurrency / data isolation" },
+    { "src": "skills/swift-actor-persistence", "dest": "overlays/product/.claude/skills/swift-actor-persistence", "kind": "skill", "layer": "product", "why": "F1 iOS: persistência thread-safe via actors" },
+    { "src": "skills/swift-protocol-di-testing", "dest": "overlays/product/.claude/skills/swift-protocol-di-testing", "kind": "skill", "layer": "product", "why": "F1 iOS: DI por protocolo + Swift Testing (testável)" },
+    { "src": "skills/liquid-glass-design", "dest": "overlays/product/.claude/skills/liquid-glass-design", "kind": "skill", "layer": "product", "why": "F1 iOS 26: Liquid Glass (glassEffect) SwiftUI/UIKit/WidgetKit" },
+    { "src": "skills/foundation-models-on-device", "dest": "overlays/product/.claude/skills/foundation-models-on-device", "kind": "skill", "layer": "product", "why": "F1 iOS: LLM on-device (FoundationModels, @Generable)" },
+    { "src": "skills/ios-icon-gen", "dest": "overlays/product/.claude/skills/ios-icon-gen", "kind": "skill", "layer": "product", "why": "F1 iOS: gerar imagesets de ícone (SF Symbols/Iconify)" },
+    { "src": "skills/kotlin-patterns", "dest": "overlays/product/.claude/skills/kotlin-patterns", "kind": "skill", "layer": "product", "why": "F1 Android: Kotlin idiomático (null-safety, DSLs, coroutines)" },
+    { "src": "skills/kotlin-coroutines-flows", "dest": "overlays/product/.claude/skills/kotlin-coroutines-flows", "kind": "skill", "layer": "product", "why": "F1 Android: coroutines/Flow, StateFlow, concorrência estruturada" },
+    { "src": "skills/kotlin-testing", "dest": "overlays/product/.claude/skills/kotlin-testing", "kind": "skill", "layer": "product", "why": "F1 Android: Kotest/MockK, teste de coroutines, TDD" },
+    { "src": "skills/android-clean-architecture", "dest": "overlays/product/.claude/skills/android-clean-architecture", "kind": "skill", "layer": "product", "why": "F1 Android/KMP: módulos, UseCases, camadas, regra de dependência" },
+
+    { "src": "agents/react-reviewer.md", "dest": "overlays/product/.claude/agents/react-reviewer.md", "kind": "agent", "layer": "product", "why": "F2 web: review React/Next específico (Albor web/Habitz/Lp_bora)" },
+    { "src": "agents/database-reviewer.md", "dest": "overlays/product/.claude/agents/database-reviewer.md", "kind": "agent", "layer": "product", "why": "F2 web: review de schema/RLS/queries Postgres/Supabase" },
+    { "src": "skills/react-patterns", "dest": "overlays/product/.claude/skills/react-patterns", "kind": "skill", "layer": "product", "why": "F2 web: hooks discipline, server/client boundaries, Suspense" },
+    { "src": "skills/react-performance", "dest": "overlays/product/.claude/skills/react-performance", "kind": "skill", "layer": "product", "why": "F2 web: 70+ regras de perf React/Next (funis/LP) — waterfalls, bundle, re-render" }
+  ]
+}

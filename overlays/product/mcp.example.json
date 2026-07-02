@@ -12,6 +12,12 @@
       "command": "npx",
       "args": ["-y", "@sentry/mcp-server"],
       "env": { "SENTRY_AUTH_TOKEN": "${SENTRY_AUTH_TOKEN}" }
+    },
+    "supabase": {
+      "_note": "Supabase MCP, READ-ONLY. Scope to one project ref; keep the access token in env. --read-only blocks writes from the agent. Verify the package/flags against current docs.",
+      "command": "npx",
+      "args": ["-y", "@supabase/mcp-server-supabase@latest", "--read-only", "--project-ref=${SUPABASE_PROJECT_REF}"],
+      "env": { "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}" }
     }
   }
 }

@@ -90,3 +90,23 @@ test("syncSource throws when sourcePath is missing or absent", () => {
     assert.throws(() => syncSource({ template: tpl, sourceName: "demo", manifestFilename: "demo-curation.manifest.json", sourcePath: join(tmpdir(), "definitely-absent-xyz-123"), write: false }), /not found/);
   } finally { rmSync(tpl, { recursive: true, force: true }); }
 });
+
+test("syncSource: absent ledger region is an honest no-op (no 'updated' log, file untouched)", () => {
+  const tpl = mk("cct-src-tpl5-"), src = mk("cct-src-clone5-");
+  try {
+    mkdirSync(join(tpl, "config"), { recursive: true });
+    writeFileSync(join(tpl, "config", "demo-curation.manifest.json"),
+      JSON.stringify({ assets: [{ src: "skills/demo/SKILL.md", dest: "global/.claude/skills/demo/SKILL.md", layer: "global" }] }));
+    mkdirSync(join(src, "skills", "demo"), { recursive: true });
+    writeFileSync(join(src, "skills", "demo", "SKILL.md"), "DEMO");
+    mkdirSync(join(tpl, "docs"), { recursive: true });
+    // CURATION.md has an ecc region but NOT the demo region
+    const before = "top\n<!-- BEGIN:curation-table -->\nECC\n<!-- END:curation-table -->\nbottom\n";
+    writeFileSync(join(tpl, "docs", "CURATION.md"), before);
+    const logs = [];
+    syncSource({ template: tpl, sourceName: "demo", manifestFilename: "demo-curation.manifest.json", sourcePath: src, regionMarker: "curation-table:demo", write: true, log: (m) => logs.push(m) });
+    assert.equal(readFileSync(join(tpl, "docs", "CURATION.md"), "utf8"), before, "absent region → CURATION.md untouched");
+    assert.ok(logs.some((m) => /region curation-table:demo absent/.test(m)), "logs an honest 'absent' message");
+    assert.ok(!logs.some((m) => /updated docs\/CURATION\.md/.test(m)), "must not claim it updated the ledger");
+  } finally { rmSync(tpl, { recursive: true, force: true }); rmSync(src, { recursive: true, force: true }); }
+});

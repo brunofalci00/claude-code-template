@@ -58,9 +58,10 @@ export function syncSource({ template = TEMPLATE, sourceName, sourceLabel = sour
   if (write && existsSync(curationPath)) {
     const begin = `<!-- BEGIN:${regionMarker} -->`, end = `<!-- END:${regionMarker} -->`;
     const region = `\n*Origem: ${sourceName}@${commit} · ${applied.length} assets vendorizados${missing.length ? ` · ${missing.length} MISSING` : ""}.*\n\n${curationTable(manifest.assets, sourceLabel)}\n`;
-    const updated = replaceRegion(readFileSync(curationPath, "utf8"), begin, end, region);
-    writeFileSync(curationPath, updated);
-    log(`updated docs/CURATION.md (${sourceName}@${commit})`);
+    const current = readFileSync(curationPath, "utf8");
+    const updated = replaceRegion(current, begin, end, region);
+    if (updated !== current) { writeFileSync(curationPath, updated); log(`updated docs/CURATION.md (${sourceName}@${commit})`); }
+    else { log(`docs/CURATION.md: region ${regionMarker} absent — ledger unchanged`); }
   }
   return { applied, missing, commit };
 }

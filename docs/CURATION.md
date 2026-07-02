@@ -1,16 +1,17 @@
-# CURATION — assets vendorizados do ecc
+# CURATION — assets vendorizados (multi-fonte)
 
-Índice de proveniência + ledger de token da vendorização curada do [affaan-m/ecc](https://github.com/affaan-m/ecc) (MIT) para o CCT.
+Índice de proveniência + ledger de token da vendorização curada de fontes de terceiros pro CCT. Cada fonte tem seu manifesto (`config/<fonte>-curation.manifest.json`), sua **região de ledger própria** (regenerada por `bin/sync-<fonte>.mjs`) e sua atribuição em `THIRD_PARTY.md`. Fontes atuais: **ecc** (reviewers/skills/rules) · **ponytail** (disciplina de código mínimo, advisory-only).
 
-**Princípios**
-1. **Curado, não bulk** — só o que casa com a stack real (mobile/web/ops), nunca os 277 skills.
+**Princípios** (valem pra toda fonte)
+1. **Curado, não bulk** — só o que casa com a stack real (mobile/web/ops).
 2. **Um lar por asset** — GLOBAL = leve/universal (carrega em toda sessão); OVERLAY = pesado/contextual (carrega só no repo daquele tipo).
-3. **Verbatim** — arquivos copiados byte-a-byte (re-sync limpo, sem diff espúrio).
-4. **Atualizar** — `node bin/sync-ecc.mjs --ecc <clone-do-ecc> --write` (regenera a tabela abaixo). Fonte da verdade da seleção: `config/ecc-curation.manifest.json`.
+3. **Verbatim** — arquivos copiados byte-a-byte (re-sync limpo, sem diff espúrio); proveniência centralizada aqui, não injetada por arquivo.
+4. **Atualizar** — `node bin/sync-<fonte>.mjs --<fonte> <clone> --write` regenera a região daquela fonte. Fonte da verdade da seleção: `config/<fonte>-curation.manifest.json`.
 
-**Atribuição**: os assets abaixo derivam do ecc (MIT, © Affaan Mustafa). Ver `THIRD_PARTY.md`.
+**Atribuição**: ecc (MIT, © Affaan Mustafa) · ponytail (MIT, © Dietrich Gebert). Ver `THIRD_PARTY.md`.
 
-## Ledger (gerado por `sync-ecc`)
+## ecc — Everything Claude Code
+*(ledger gerado por `sync-ecc`)*
 <!-- BEGIN:curation-table -->
 
 *Origem: ecc@81af407 · 32 assets vendorizados.*
@@ -52,7 +53,23 @@
 
 <!-- END:curation-table -->
 
+## ponytail — lazy senior dev (advisory-only)
+*(ledger gerado por `sync-ponytail`; skills advisory — sem hooks/MCP/runtime, ver ADR-0006)*
+<!-- BEGIN:curation-table:ponytail -->
+
+*Origem: ponytail@40e50d9 · 4 assets vendorizados.*
+
+| Destino | Origem (ponytail) | Camada | Tipo | Porquê |
+|---|---|---|---|---|
+| `global/.claude/skills/ponytail` | `skills/ponytail` | global | skill | disciplina 'escrever menos código' (escada YAGNI→stdlib→nativo→1 linha; lite/full/ultra; guardas de segurança); braço executável do KISS/YAGNI de coding-style.md; casa com a prioridade token/contexto |
+| `global/.claude/skills/ponytail-review` | `skills/ponytail-review` | global | skill | review só de over-engineering (tags delete/stdlib/native/yagni/shrink, net: -N lines); roda ANTES do code-reviewer/security-reviewer — não os substitui |
+| `global/.claude/skills/ponytail-audit` | `skills/ponytail-audit` | global | skill | ponytail-review no repo inteiro (sprints de refactor); one-shot, não aplica fix |
+| `global/.claude/skills/ponytail-debt` | `skills/ponytail-debt` | global | skill | colhe comentários `ponytail:` (atalhos deliberados) num ledger — evita 'depois vira nunca'; inerte até acumularem marcadores no código |
+
+<!-- END:curation-table:ponytail -->
+
 ## Notas de token
 - **Global carrega em TODA sessão** → manter mínimo. Reviewers de linguagem estão em global por escolha (revisão B1); movê-los pros overlays cortaria o custo de menu em repos não-código.
 - **Skills de stack profundo** (SwiftUI/Compose/React/…) vivem em overlays → carregam só no repo daquele tipo.
 - **Rules** (`rules/ecc/`) são **referência** (o Claude Code não carrega `~/.claude/rules/` nativamente); os reviewers as citam pelo nome.
+- **ponytail** (4 skills global) ≈ ~460 tok/sessão no menu (verbatim = não trimável): custo consciente. É o braço *operacional* do KISS/YAGNI de `rules/ecc/common/coding-style.md` (regra passiva); a lente `ponytail-review` roda **antes** do `code-reviewer`/`security-reviewer`.

@@ -58,8 +58,10 @@ No clone needed. (From a clone, the equivalent is `node apply-overlay.mjs <dir> 
 
 ## Tests
 - `bash tests/hooks/run.sh` — base hooks.
-- `bash overlays/vault/tests/hooks/run-vault.sh` — vault note validator.
+- `bash overlays/vault/tests/hooks/run-vault.sh` — vault note validator (PARA profile).
+- `bash overlays/vault/tests/hooks/run-vault-domain.sh` — validator driven by a domain manifest.
 - `bash overlays/vault/tests/hooks/run-session-start.sh` — SessionStart context hook.
+- `bash overlays/vault/tests/hooks/run-session-start-domain.sh` — SessionStart on a non-PARA vault.
 - `node --test overlays/vault/tests/qmd.test.mjs` — QMD helpers.
 - `node --test overlays/product/tests/product.test.mjs` — pre-commit secret scanner.
 - `node --test overlays/automation/tests/automation.test.mjs` — production-danger detector.

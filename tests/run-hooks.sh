@@ -7,7 +7,9 @@ rc=0
 for r in \
   "$ROOT/tests/hooks/run.sh" \
   "$ROOT/overlays/vault/tests/hooks/run-vault.sh" \
+  "$ROOT/overlays/vault/tests/hooks/run-vault-domain.sh" \
   "$ROOT/overlays/vault/tests/hooks/run-session-start.sh" \
+  "$ROOT/overlays/vault/tests/hooks/run-session-start-domain.sh" \
   "$ROOT/overlays/automation/tests/hooks/run-automation.sh"; do
   echo "=== $r ==="
   bash "$r" || rc=1

@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "qmd_index": "<vault-name>",
   "qmd_context": "Descreva o vault: propósito, tipos de nota e o que ele deve responder.",
-  "_profile": "PERFIL DOMÍNIO/PT-BR — alternativa ao PARA padrão. Para usar: substitua o conteúdo de vault-manifest.json por este. O hook validate-note e o session-start leem content_roots + frontmatter_required daqui, então trocar o profile já muda taxonomia e validação. Espelha um vault organizado por domínio (ex.: Albor: Planejamento/Produtos/Roadmap) com frontmatter tipo/status/atualizado.",
+  "_profile": "PERFIL DOMÍNIO/PT-BR — alternativa ao PARA padrão. Para usar: substitua o conteúdo de vault-manifest.json por este. `validate-note.mjs` lê frontmatter_required e validation.*; `vault-session-start.mjs` lê paths.*. Ver PROFILES.md.",
+
+  "_content_roots_note": "DESCRITIVO. qmd-bootstrap.mjs indexa todo markdown a partir da raiz (--mask **/*.md), não só estas pastas.",
   "content_roots": [
     "Planejamento/",
     "Produtos/",
@@ -12,7 +14,27 @@
     "decisions/",
     "reference/"
   ],
+
+  "_paths_note": "Onde o SessionStart procura contexto. Todos opcionais; omitir cai no default PARA (brain/North Star.md, brain, projects, inbox).",
+  "paths": {
+    "north_star": "Planejamento/Norte.md",
+    "brain_dir": "decisions",
+    "projects_dir": "Produtos",
+    "inbox_dir": "_inbox"
+  },
+
   "frontmatter_required": {
     "global": ["tipo", "status", "atualizado"]
+  },
+
+  "validation": {
+    "_skip_note": "SOMA aos embutidos (.claude/, .github/, .obsidian/, templates/, thinking/, inbox/, README.md, CLAUDE.md, …) — não substitui. ANCORE com barra inicial: o casamento é substring contra o path ABSOLUTO, e um segmento cru que também nomeie um diretório ancestral desliga o validador em silêncio.",
+    "skip_segments": [
+      "/docs/",
+      "/vendor/"
+    ],
+    "skip_basenames": [
+      "MEMORY.md"
+    ]
   }
 }

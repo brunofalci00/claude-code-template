@@ -36,21 +36,35 @@ const mdFiles = (dir) => {
   } catch { return []; }
 };
 
+// Where the vault keeps things. PARA is the default; a vault on another taxonomy
+// overrides via `paths` in vault-manifest.json instead of editing this file.
+const PATHS = (() => {
+  let m = {};
+  try { m = JSON.parse(readFileSync("vault-manifest.json", "utf8")) || {}; } catch { /* defaults */ }
+  const p = m.paths || {};
+  return {
+    northStar: p.north_star || "brain/North Star.md",
+    brainDir: p.brain_dir || "brain",
+    projectsDir: p.projects_dir || "projects",
+    inboxDir: p.inbox_dir || "inbox",
+  };
+})();
+
 function northStar() {
-  try { return take(readFileSync("brain/North Star.md", "utf8"), 25); }
-  catch { return "(brain/North Star.md not found)"; }
+  try { return take(readFileSync(PATHS.northStar, "utf8"), 25); }
+  catch { return `(${PATHS.northStar} not found)`; }
 }
 function brainTopics() {
-  const f = mdFiles("brain").map((n) => `- [[${n.replace(/\.md$/i, "")}]]`);
+  const f = mdFiles(PATHS.brainDir).map((n) => `- [[${n.replace(/\.md$/i, "")}]]`);
   return f.length ? f.join("\n") : "(none)";
 }
 function activeProjects() {
-  const f = mdFiles("projects").filter((n) => n.toLowerCase() !== "index.md").map((n) => `- ${n.replace(/\.md$/i, "")}`);
+  const f = mdFiles(PATHS.projectsDir).filter((n) => n.toLowerCase() !== "index.md").map((n) => `- ${n.replace(/\.md$/i, "")}`);
   return f.length ? f.join("\n") : "(none)";
 }
 function inboxLine() {
-  const n = mdFiles("inbox").length;
-  return n > 0 ? `${n} item(s) in inbox/ — run /intake to process.` : "inbox/ is empty.";
+  const n = mdFiles(PATHS.inboxDir).length;
+  return n > 0 ? `${n} item(s) in ${PATHS.inboxDir}/ — run /intake to process.` : `${PATHS.inboxDir}/ is empty.`;
 }
 function recentChanges() {
   const r = spawnSync("git", ["log", "--oneline", "--since=48 hours ago", "--no-merges"], { encoding: "utf8", timeout: 5000 });
